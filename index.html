@@ -2,186 +2,611 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ليالي | Layali - دردشة فيديو ونصية عشوائية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ليالي | Layali — دردشة فيديو وتعارف مباشر</title>
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --primary: #8b5cf6;
-      --primary-hover: #7c3aed;
-      --danger: #ef4444;
+      --bg-dark: #07090e;
+      --bg-panel: #111622;
+      --bg-glass: rgba(17, 22, 34, 0.78);
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --accent: #ec4899;
+      --gradient: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
       --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 14px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.16) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(219, 39, 119, 0.12) 0px, transparent 50%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background 0.3s ease;
+    }
+
+    /* وضع الفلاش المحيطي للشاشة */
+    body.screen-flash {
+      background: #ffffff !important;
+    }
+    body.screen-flash .stage-container {
+      border: 16px solid #ffffff !important;
+      box-shadow: 0 0 80px rgba(255, 255, 255, 1) !important;
+    }
+
+    /* الهيدر العلوي */
     header {
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 9, 14, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
-    .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; }
-    .online-badge {
-      background: rgba(16, 185, 129, 0.15); color: var(--success);
-      padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 1.5s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-    main { flex: 1; max-width: 1000px; width: 100%; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; box-shadow: 0 4px 20px rgba(124, 58, 237, 0.45);
+    }
+    .brand-name { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.5px; color: #fff; }
+    .brand-name span { color: var(--primary-light); font-weight: 700; font-size: 0.9rem; margin-right: 4px; }
 
-    /* شاشة البداية */
-    #setup-screen {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 24px; max-width: 480px; margin: auto; width: 100%;
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .live-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 6px 14px; border-radius: 99px;
+      font-size: 0.85rem; font-weight: 700; color: #34d399;
     }
-    #setup-screen h2 { margin-bottom: 8px; font-size: 1.3rem; }
-    #setup-screen p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--muted); }
-    input, select {
-      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none;
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--success);
+      box-shadow: 0 0 10px var(--success); animation: blink 1.5s infinite;
     }
-    input:focus, select:focus { border-color: var(--primary); }
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mode-btn {
-      padding: 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); cursor: pointer; font-weight: 600; transition: 0.2s;
-    }
-    .mode-btn.active { background: var(--primary); border-color: var(--primary); }
-    .btn-primary {
-      width: 100%; padding: 14px; border: none; border-radius: 10px;
-      background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700;
-      cursor: pointer; margin-top: 10px; transition: 0.2s;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-    /* شاشة الدردشة */
-    #chat-screen { display: none; flex: 1; flex-direction: column; gap: 12px; }
-    .video-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    .btn-ghost {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 7px 14px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.2s;
     }
-    .video-box {
-      position: relative; background: #000; border-radius: 14px; overflow: hidden;
-      aspect-ratio: 16 / 10; border: 1px solid var(--border);
-    }
-    video { width: 100%; height: 100%; object-fit: cover; }
-    #local-video { transform: scaleX(-1); }
-    .video-label {
-      position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.65);
-      padding: 4px 10px; border-radius: 8px; font-size: 0.8rem;
-    }
-    .status-bar {
-      background: var(--card); padding: 10px 16px; border-radius: 10px;
-      border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.9rem;
-    }
-    .chat-box {
-      flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      display: flex; flex-direction: column; min-height: 260px; max-height: 400px; overflow: hidden;
-    }
-    .messages {
-      flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
-    }
-    .msg { max-width: 78%; padding: 10px 14px; border-radius: 12px; font-size: 0.95rem; line-height: 1.4; word-wrap: break-word; }
-    .msg.me { align-self: flex-start; background: var(--primary); color: #fff; border-bottom-right-radius: 2px; }
-    .msg.partner { align-self: flex-end; background: var(--border); color: var(--text); border-bottom-left-radius: 2px; }
-    .msg.sys { align-self: center; background: transparent; color: var(--muted); font-size: 0.85rem; text-align: center; }
+    .btn-ghost:hover { color: #fff; background: rgba(255,255,255,0.08); }
 
-    .controls { display: flex; gap: 8px; padding: 10px; background: rgba(15, 23, 42, 0.6); border-top: 1px solid var(--border); }
-    .controls input { flex: 1; }
-    .btn-action {
-      padding: 10px 16px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; color: #fff;
+    /* الحاوية الرئيسية */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
     }
-    .btn-send { background: var(--primary); }
-    .btn-next { background: #f59e0b; color: #000; }
-    .btn-stop { background: var(--danger); }
-    .btn-report { background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
 
-    @media (max-width: 640px) {
-      .video-grid { grid-template-columns: 1fr; }
-      .video-box { aspect-ratio: 16 / 9; }
+    /* ================= شاشة البداية (Landing) ================= */
+    #landing-view {
+      margin: auto;
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .hero-info h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      background: linear-gradient(to left, #ffffff 30%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-info p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+    .features-list { display: flex; flex-direction: column; gap: 12px; }
+    .feat-item {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.92rem; color: #cbd5e1; font-weight: 600;
+    }
+    .feat-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: rgba(124, 58, 237, 0.15); color: var(--primary-light);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* بطاقة الإعدادات */
+    .start-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg-dark); padding: 6px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .mode-tab {
+      padding: 11px; border: none; border-radius: 10px;
+      background: transparent; color: var(--text-muted);
+      font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.25s;
+    }
+    .mode-tab.active {
+      background: var(--gradient); color: #fff;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    
+    .input-box {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      background: var(--bg-dark); border: 1px solid var(--border);
+      color: #fff; font-size: 0.92rem; outline: none; transition: 0.2s;
+    }
+    .input-box:focus { border-color: var(--primary); }
+
+    /* نظام الوسوم للاهتمامات */
+    .tags-wrapper {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+      background: var(--bg-dark); border: 1px solid var(--border);
+      border-radius: 12px; min-height: 48px; align-items: center;
+    }
+    .tags-wrapper:focus-within { border-color: var(--primary); }
+    .tag {
+      background: rgba(124, 58, 237, 0.2); border: 1px solid rgba(124, 58, 237, 0.4);
+      color: #ddd6fe; padding: 3px 10px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 6px;
+    }
+    .tag button { background: none; border: none; color: #fff; cursor: pointer; font-size: 0.9rem; }
+    .tags-wrapper input {
+      border: none; background: transparent; color: #fff; outline: none;
+      flex: 1; min-width: 120px; font-size: 0.88rem; padding: 4px;
+    }
+
+    .agree-row {
+      display: flex; align-items: flex-start; gap: 10px; margin: 18px 0;
+      font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;
+    }
+    .agree-row input { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--primary); cursor: pointer; }
+    .agree-row a { color: var(--primary-light); font-weight: 700; cursor: pointer; text-decoration: underline; }
+
+    .btn-launch {
+      width: 100%; padding: 15px; border: none; border-radius: 14px;
+      background: var(--gradient); color: #fff; font-size: 1.05rem; font-weight: 800;
+      cursor: pointer; transition: 0.25s; box-shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.45);
+    }
+    .btn-launch:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    /* ================= شاشة الدردشة الاحترافية ================= */
+    #room-view {
+      display: none;
+      flex: 1;
+      height: calc(100dvh - 104px);
+      gap: 16px;
+    }
+
+    /* منطقة الفيديو */
+    .stage-container {
+      flex: 1.35;
+      position: relative;
+      background: #030407;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #remote-video { width: 100%; height: 100%; object-fit: cover; }
+
+    /* شاشة الانتظار المتحركة فوق الفيديو */
+    .searching-overlay {
+      position: absolute; inset: 0;
+      background: rgba(7, 9, 14, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; z-index: 5; text-align: center; padding: 20px;
+    }
+    .radar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; position: relative;
+    }
+    .radar::after {
+      content: ''; position: absolute; inset: -10px; border-radius: 50%;
+      border: 2px solid var(--primary-light); animation: ripple 1.5s infinite;
+    }
+    @keyframes ripple { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+
+    /* نافذة الكاميرا الشخصية العائمة (PiP) */
+    .pip-box {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 170px;
+      aspect-ratio: 3 / 4;
+      background: #0f172a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      z-index: 15;
+    }
+    #local-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+    /* شريط التحكم السفلي العائم فوق الفيديو */
+    .stage-controls {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(10, 14, 23, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 8px 14px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 20;
+    }
+    .ctrl-circle {
+      width: 42px; height: 42px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.1); color: #fff;
+      font-size: 1.05rem; cursor: pointer; transition: 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ctrl-circle:hover { background: rgba(255, 255, 255, 0.2); }
+    .ctrl-circle.danger { background: var(--danger); }
+    .ctrl-circle.flash-on { background: #facc15; color: #000; box-shadow: 0 0 15px #facc15; }
+
+    /* لوحة المحادثة الجانبية */
+    .chat-sidebar {
+      flex: 0.85;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .partner-meta { display: flex; align-items: center; gap: 10px; }
+    .status-pill { width: 10px; height: 10px; border-radius: 50%; background: var(--warning); }
+    .status-pill.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .partner-title { font-size: 0.92rem; font-weight: 800; }
+
+    .btn-report-sm {
+      background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #fca5a5; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem;
+      font-weight: 700; cursor: pointer;
+    }
+
+    .messages-area {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble {
+      max-width: 82%; padding: 10px 14px; border-radius: 16px;
+      font-size: 0.92rem; line-height: 1.5; word-wrap: break-word;
+      animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .bubble.me {
+      align-self: flex-start;
+      background: var(--gradient);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble.them {
+      align-self: flex-end;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: #f1f5f9;
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.system {
+      align-self: center;
+      background: rgba(124, 58, 237, 0.12);
+      color: #ddd6fe;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 99px;
+      text-align: center;
+    }
+
+    /* شريط الإدخال والأزرار الرئيسية */
+    .chat-footer {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input {
+      flex: 1; padding: 11px 14px; border-radius: 12px;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      color: #fff; font-size: 0.92rem; outline: none;
+    }
+    .input-row input:focus { border-color: var(--primary); }
+    .btn-send {
+      padding: 0 18px; border: none; border-radius: 12px;
+      background: var(--primary); color: #fff; font-weight: 800; cursor: pointer;
+    }
+    .btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .nav-buttons { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+    .btn-stop {
+      padding: 11px; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.12); color: #fca5a5;
+      font-weight: 800; cursor: pointer;
+    }
+    .btn-next {
+      padding: 11px; border-radius: 12px; border: none;
+      background: var(--warning); color: #07090e;
+      font-weight: 900; font-size: 0.95rem; cursor: pointer; transition: 0.2s;
+    }
+    .btn-next:hover { filter: brightness(1.08); }
+
+    /* وضع النص فقط */
+    #room-view.text-only .stage-container { display: none; }
+    #room-view.text-only .chat-sidebar { flex: 1; max-width: 760px; margin: 0 auto; width: 100%; }
+
+    /* الفوتر */
+    footer {
+      padding: 14px; text-align: center; font-size: 0.8rem;
+      color: var(--text-muted); border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--primary-light); text-decoration: none; cursor: pointer; margin: 0 6px; }
+
+    /* نافذة السياسات الاحترافية */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);
+      z-index: 100; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 22px; max-width: 600px; width: 100%; max-height: 85dvh;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+    }
+    .modal-top {
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-tabs {
+      display: flex; gap: 8px; padding: 12px 22px; background: var(--bg-dark);
+      border-bottom: 1px solid var(--border);
+    }
+    .m-tab {
+      padding: 6px 14px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--text-muted); font-size: 0.84rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .m-tab.active { background: rgba(124, 58, 237, 0.2); border-color: var(--primary); color: #fff; }
+    .modal-content { padding: 20px 22px; overflow-y: auto; font-size: 0.9rem; line-height: 1.8; color: #cbd5e1; }
+    .modal-content h4 { color: #fff; margin: 12px 0 6px; font-size: 1rem; }
+    .modal-content ul { padding-right: 18px; }
+    .modal-bottom { padding: 14px 22px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
+
+    /* التجاوب مع الجوال */
+    @media (max-width: 860px) {
+      #landing-view { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .hero-info h1 { font-size: 1.85rem; }
+      .features-list { align-items: center; }
+      #room-view { flex-direction: column; height: auto; min-height: calc(100dvh - 110px); }
+      .stage-container { min-height: 52dvh; }
+      .pip-box { width: 115px; top: 12px; right: 12px; }
+      .chat-sidebar { min-height: 36dvh; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">ليالي • Layali</div>
-  <div class="online-badge"><span class="dot"></span> متصل الآن: <span id="online-count">0</span></div>
+  <a class="brand" href="#">
+    <div class="brand-logo">🌙</div>
+    <div class="brand-name">ليالي <span>LAYALI</span></div>
+  </a>
+  <div class="header-right">
+    <button class="btn-ghost" onclick="openModal('privacy')">الخصوصية والشروط</button>
+    <div class="live-pill"><span class="live-dot"></span> <span id="online-count">0</span> متصل</div>
+  </div>
 </header>
 
 <main>
-  <!-- شاشة الإعدادات -->
-  <div id="setup-screen">
-    <h2>ابدأ محادثة جديدة</h2>
-    <p>تعرّف على أشخاص جدد حول العالم عبر الفيديو أو الدردشة النصية.</p>
-
-    <div class="form-group">
-      <label>نوع الدردشة</label>
-      <div class="mode-switch">
-        <button type="button" class="mode-btn active" id="btn-mode-video" onclick="selectMode('video')">📹 فيديو ونص</button>
-        <button type="button" class="mode-btn" id="btn-mode-text" onclick="selectMode('text')">💬 نص فقط</button>
+  <!-- 1. واجهة الهبوط الاحترافية -->
+  <section id="landing-view">
+    <div class="hero-info">
+      <h1>تعرّف على أشخاص جدد حول العالم في ثوانٍ</h1>
+      <p>منصة <strong>ليالي</strong> تمنحك تجربة دردشة فيديو ونصوص فائقة السرعة والخصوصية. بدون تسجيل حساب، وبدون قيود — فقط اختر اهتماماتك وابدأ الحديث مباشرة.</p>
+      <div class="features-list">
+        <div class="feat-item"><span class="feat-icon">🔒</span> اتصال مشفّر مباشر (P2P) لا يُخزّن على الخوادم</div>
+        <div class="feat-item"><span class="feat-icon">🎯</span> مطابقة ذكية حسب الاهتمامات والدولة</div>
+        <div class="feat-item"><span class="feat-icon">⚡</span> تحكم كامل بالكاميرا، الصوت، وإضاءة الفلاش</div>
       </div>
     </div>
 
-    <div class="form-group">
-      <label>الدولة (اختياري)</label>
-      <input type="text" id="country-input" placeholder="مثال: السعودية، مصر، الأردن..." />
-    </div>
-
-    <div class="form-group">
-      <label>الاهتمامات (افصل بينها بفاصلة)</label>
-      <input type="text" id="interests-input" placeholder="مثال: ألعاب، سفر، برمجة، موسيقى" />
-    </div>
-
-    <button class="btn-primary" onclick="startChat()">ابدأ البحث عن شريك</button>
-  </div>
-
-  <!-- شاشة الدردشة -->
-  <div id="chat-screen">
-    <div class="status-bar">
-      <span id="status-text">جاري البحث عن شريك مناسب...</span>
-      <button class="btn-report" id="report-btn" style="display:none;" onclick="reportPartner()">إبلاغ 🚩</button>
-    </div>
-
-    <div class="video-grid" id="video-section">
-      <div class="video-box">
-        <video id="remote-video" autoplay playsinline></video>
-        <div class="video-label">الشريك</div>
+    <div class="start-card">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tab-video" onclick="setMode('video')">📹 فيديو وصوت</button>
+        <button type="button" class="mode-tab" id="tab-text" onclick="setMode('text')">💬 دردشة نصية</button>
       </div>
-      <div class="video-box">
+
+      <div class="field">
+        <label>الدولة (اختياري)</label>
+        <input type="text" id="country-input" class="input-box" list="countries-list" placeholder="اختر أو اكتب اسم الدولة..." />
+        <datalist id="countries-list">
+          <option value="السعودية">
+          <option value="مصر">
+          <option value="الإمارات">
+          <option value="الكويت">
+          <option value="الأردن">
+          <option value="المغرب">
+          <option value="العراق">
+          <option value="الجزائر">
+        </datalist>
+      </div>
+
+      <div class="field">
+        <label>الاهتمامات (اكتب الاهتمام واضغط Enter)</label>
+        <div class="tags-wrapper" onclick="document.getElementById('tag-input').focus()">
+          <div id="tags-container" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          <input type="text" id="tag-input" placeholder="مثال: ألعاب، سفر، برمجة..." onkeydown="handleTagKey(event)" />
+        </div>
+      </div>
+
+      <div class="agree-row">
+        <input type="checkbox" id="age-check" checked />
+        <span>أؤكد أن عمري <strong>18 عاماً أو أكثر</strong>، وأوافق على <a onclick="openModal('privacy')">سياسة الخصوصية</a> و<a onclick="openModal('terms')">شروط الاستخدام</a>.</span>
+      </div>
+
+      <button class="btn-launch" onclick="enterRoom()">ابدأ الدردشة الآن 🚀</button>
+    </div>
+  </section>
+
+  <!-- 2. غرفة الدردشة الاحترافية -->
+  <section id="room-view">
+    <!-- مسرح الفيديو -->
+    <div class="stage-container">
+      <video id="remote-video" autoplay playsinline></video>
+      
+      <div class="searching-overlay" id="searching-overlay">
+        <div class="radar">🌙</div>
+        <h3 id="overlay-title">جاري البحث عن شريك...</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">نبحث لك عن أفضل تطابق متاح الآن</p>
+      </div>
+
+      <div class="pip-box">
         <video id="local-video" autoplay playsinline muted></video>
-        <div class="video-label">أنت</div>
+      </div>
+
+      <div class="stage-controls">
+        <button class="ctrl-circle" id="btn-mic" title="كتم/تشغيل الميكروفون" onclick="toggleMic()">🎤</button>
+        <button class="ctrl-circle" id="btn-cam" title="إيقاف/تشغيل الكاميرا" onclick="toggleCam()">📷</button>
+        <button class="ctrl-circle" id="btn-flash" title="إضاءة الفلاش" onclick="toggleFlash()">🔦</button>
+        <button class="ctrl-circle" id="btn-flip" title="تبديل الكاميرا" onclick="flipCamera()">🔄</button>
       </div>
     </div>
 
-    <div class="chat-box">
-      <div class="messages" id="messages"></div>
-      <div class="controls">
-        <button class="btn-action btn-stop" onclick="stopChat()">خروج</button>
-        <button class="btn-action btn-next" onclick="nextPartner()">التالي</button>
-        <input type="text" id="msg-input" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendMessage()" disabled />
-        <button class="btn-action btn-send" id="send-btn" onclick="sendMessage()" disabled>إرسال</button>
+    <!-- المحادثة النصية والتحكم -->
+    <div class="chat-sidebar">
+      <div class="chat-header">
+        <div class="partner-meta">
+          <span class="status-pill" id="conn-dot"></span>
+          <span class="partner-title" id="conn-label">في الانتظار...</span>
+        </div>
+        <button class="btn-report-sm" id="report-btn" style="display:none;" onclick="reportUser()">إبلاغ 🚩</button>
+      </div>
+
+      <div class="messages-area" id="chat-messages"></div>
+
+      <div class="chat-footer">
+        <div class="input-row">
+          <input type="text" id="msg-input" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendMsg()" disabled />
+          <button class="btn-send" id="send-btn" onclick="sendMsg()" disabled>إرسال</button>
+        </div>
+        <div class="nav-buttons">
+          <button class="btn-stop" onclick="exitRoom()">خروج</button>
+          <button class="btn-next" onclick="skipPartner()">التالي ⏭</button>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 </main>
+
+<footer>
+  © 2026 منصة <strong>ليالي (Layali)</strong> — جميع الحقوق محفوظة •
+  <a onclick="openModal('privacy')">سياسة الخصوصية</a> •
+  <a onclick="openModal('terms')">شروط الاستخدام</a> •
+  <a onclick="openModal('safety')">إرشادات السلامة</a>
+</footer>
+
+<!-- نافذة السياسات الاحترافية -->
+<div class="modal-backdrop" id="legal-modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h3 style="font-size:1.1rem; font-weight:800;">المركز القانوني والخصوصية</h3>
+      <button class="btn-ghost" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="m-tab active" id="mtab-privacy" onclick="switchLegalTab('privacy')">سياسة الخصوصية</button>
+      <button class="m-tab" id="mtab-terms" onclick="switchLegalTab('terms')">شروط الاستخدام</button>
+      <button class="m-tab" id="mtab-safety" onclick="switchLegalTab('safety')">إرشادات السلامة</button>
+    </div>
+    <div class="modal-content" id="legal-body"></div>
+    <div class="modal-bottom">
+      <button class="btn-launch" style="width:auto; padding:10px 26px; font-size:0.9rem;" onclick="closeModal()">إغلاق وموافقة</button>
+    </div>
+  </div>
+</div>
 
 <script>
   const SERVER_URL = 'https://layali-server.onrender.com';
   const socket = io(SERVER_URL);
 
   let mode = 'video';
+  let interests = [];
+  let facingMode = 'user';
+  let flashActive = false;
+  let micOn = true;
+  let camOn = true;
   let localStream = null;
-  let peerConnection = null;
-  let currentPeerId = null;
-  let dataChannel = null;
+  let pc = null;
+  let dc = null;
+  let peerId = null;
 
   const rtcConfig = {
     iceServers: [
@@ -190,106 +615,217 @@
     ]
   };
 
-  socket.on('online', (count) => {
+  // مولد نغمات صوتية احترافية بدون ملفات خارجية
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq, type = 'sine', duration = 0.15) {
+    try {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  // محتوى السياسات الاحترافي
+  const legalTexts = {
+    privacy: `
+      <h4>1. التزامنا بخصوصيتك</h4>
+      <p>تم تصميم منصة <strong>ليالي</strong> وفق مبدأ "الخصوصية أولاً". نحن لا نطلب منك إنشاء حساب أو تقديم اسمك أو بريدك الإلكتروني أو رقم هاتفك لاستخدام الخدمة.</p>
+      <h4>2. تشفير الاتصال المباشر (WebRTC P2P)</h4>
+      <ul>
+        <li>تنتقل بيانات الصوت والفيديو والرسائل النصية مباشرة بين جهازك وجهاز الطرف الآخر دون المرور عبر خوادم تخزين.</li>
+        <li>لا نقوم بتسجيل أو حفظ أو أرشفة أي مكالمات فيديو أو محادثات نصية تحت أي ظرف.</li>
+      </ul>
+      <h4>3. البيانات التقنية المؤقتة</h4>
+      <p>تُستخدم المدخلات الاختيارية (الدولة والاهتمامات) في الذاكرة المؤقتة للسيرفر فقط لإيجاد شريك مناسب، وتُمسح تلقائياً فور انتهاء الجلسة أو إغلاق المتصفح.</p>
+    `,
+    terms: `
+      <h4>1. الأهلية القانونية (+18)</h4>
+      <p>يُشترط لاستخدام منصة ليالي أن يكون عمر المستخدم <strong>18 عاماً فأكثر</strong>. يُحظر تماماً استخدام المنصة من قِبل القُصّر.</p>
+      <h4>2. السلوك المحظور</h4>
+      <ul>
+        <li>يُمنع بث أو إرسال أي محتوى إباحي، أو عنيف، أو مخالف للآداب العامة والقوانين.</li>
+        <li>يُمنع التنمر، التحرش، خطاب الكراهية، أو انتحال شخصية الآخرين.</li>
+        <li>يُمنع تسجيل شاشة الطرف الآخر أو نشر صوره دون موافقته الصريحة.</li>
+      </ul>
+      <h4>3. إيقاف الخدمة</h4>
+      <p>تحتفظ إدارة المنصة بالحق في حظر أي مستخدم يخالف هذه الشروط فوراً عند ورود بلاغات موثقة.</p>
+    `,
+    safety: `
+      <h4>نصائح لتجربة آمنة وممتعة</h4>
+      <ul>
+        <li><strong>حافظ على سرية معلوماتك:</strong> لا تشارك عنوان منزلك، رقم هاتفك، أو حساباتك البنكية مع غرباء.</li>
+        <li><strong>استخدم زر الإبلاغ:</strong> إذا واجهت أي سلوك مسيء، اضغط على زر "إبلاغ 🚩" وسيتم قطع الاتصال فوراً وتوثيق المخالفة.</li>
+        <li><strong>التحكم السريع:</strong> يمكنك استخدام زر "التالي" في أي لحظة للانتقال إلى محادثة جديدة فوراً.</li>
+      </ul>
+    `
+  };
+
+  function openModal(tab) {
+    document.getElementById('legal-modal').style.display = 'flex';
+    switchLegalTab(tab);
+  }
+  function closeModal() {
+    document.getElementById('legal-modal').style.display = 'none';
+  }
+  function switchLegalTab(tab) {
+    ['privacy', 'terms', 'safety'].forEach(t => {
+      document.getElementById('mtab-' + t).classList.toggle('active', t === tab);
+    });
+    document.getElementById('legal-body').innerHTML = legalTexts[tab];
+  }
+
+  // إدارة الاهتمامات (Tags)
+  function handleTagKey(e) {
+    if (e.key === 'Enter' || e.key === ',' || e.key === '،') {
+      e.preventDefault();
+      addTagFromInput();
+    }
+  }
+  function addTagFromInput() {
+    const input = document.getElementById('tag-input');
+    const val = input.value.replace(/[,،]/g, '').trim();
+    if (val && !interests.includes(val) && interests.length < 8) {
+      interests.push(val);
+      renderTags();
+    }
+    input.value = '';
+  }
+  function removeTag(idx) {
+    interests.splice(idx, 1);
+    renderTags();
+  }
+  function renderTags() {
+    const container = document.getElementById('tags-container');
+    container.innerHTML = interests.map((t, i) =>
+      `<span class="tag">${t} <button type="button" onclick="removeTag(${i})">×</button></span>`
+    ).join('');
+  }
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('tab-video').classList.toggle('active', m === 'video');
+    document.getElementById('tab-text').classList.toggle('active', m === 'text');
+  }
+
+  socket.on('online', count => {
     document.getElementById('online-count').innerText = count;
   });
 
-  function selectMode(selected) {
-    mode = selected;
-    document.getElementById('btn-mode-video').classList.toggle('active', mode === 'video');
-    document.getElementById('btn-mode-text').classList.toggle('active', mode === 'text');
+  async function initMedia() {
+    if (localStream) localStream.getTracks().forEach(t => t.stop());
+    localStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode },
+      audio: true
+    });
+    micOn = true;
+    camOn = true;
+    updateMediaIcons();
+    const vid = document.getElementById('local-video');
+    vid.srcObject = localStream;
+    vid.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'none';
   }
 
-  async function startChat() {
-    if (mode === 'video') {
-      try {
-        localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        document.getElementById('local-video').srcObject = localStream;
-        document.getElementById('video-section').style.display = 'grid';
-      } catch (err) {
-        alert('تعذر الوصول للكاميرا أو الميكروفون. سيتم التحويل للدردشة النصية.');
-        selectMode('text');
-        document.getElementById('video-section').style.display = 'none';
-      }
-    } else {
-      document.getElementById('video-section').style.display = 'none';
+  async function enterRoom() {
+    addTagFromInput();
+    if (!document.getElementById('age-check').checked) {
+      alert('يرجى تأكيد أن عمرك 18 عاماً فأكثر والموافقة على الشروط.');
+      return;
     }
 
-    document.getElementById('setup-screen').style.display = 'none';
-    document.getElementById('chat-screen').style.display = 'flex';
-    joinQueue();
+    const room = document.getElementById('room-view');
+    if (mode === 'video') {
+      try {
+        await initMedia();
+        room.classList.remove('text-only');
+      } catch (err) {
+        alert('تعذر الوصول إلى الكاميرا أو الميكروفون، تم التحويل للدردشة النصية.');
+        setMode('text');
+        room.classList.add('text-only');
+      }
+    } else {
+      room.classList.add('text-only');
+    }
+
+    document.getElementById('landing-view').style.display = 'none';
+    room.style.display = 'flex';
+    startSearch();
   }
 
-  function joinQueue() {
-    resetConnection();
+  function startSearch() {
+    cleanupRTC();
     const country = document.getElementById('country-input').value.trim();
-    const interestsRaw = document.getElementById('interests-input').value;
-    const interests = interestsRaw.split(/[,،]/).map(s => s.trim()).filter(Boolean);
-
-    document.getElementById('status-text').innerText = 'جاري البحث عن شريك...';
+    document.getElementById('searching-overlay').style.display = 'flex';
+    document.getElementById('overlay-title').innerText = 'جاري البحث عن شريك...';
+    document.getElementById('conn-dot').classList.remove('online');
+    document.getElementById('conn-label').innerText = 'جاري البحث...';
     document.getElementById('report-btn').style.display = 'none';
-    clearMessages();
-    addSystemMessage('جاري البحث عن شخص متصل...');
+
+    const msgArea = document.getElementById('chat-messages');
+    msgArea.innerHTML = `<div class="bubble system">🔍 جاري البحث عن متصل يطابق تفضيلاتك...</div>`;
 
     socket.emit('join-queue', { mode, country, interests });
   }
 
-  socket.on('waiting', () => {
-    document.getElementById('status-text').innerText = 'في قائمة الانتظار...';
-  });
-
-  socket.on('matched', async ({ peerId, partner }) => {
-    currentPeerId = peerId;
-    document.getElementById('status-text').innerText = 'متصل الآن' + (partner.country ? ` • ${partner.country}` : '');
+  socket.on('matched', async ({ peerId: remoteId, partner }) => {
+    peerId = remoteId;
+    playTone(580, 'sine', 0.18);
+    document.getElementById('searching-overlay').style.display = 'none';
+    document.getElementById('conn-dot').classList.add('online');
+    document.getElementById('conn-label').innerText = 'متصل الآن' + (partner.country ? ` (${partner.country})` : '');
     document.getElementById('report-btn').style.display = 'inline-block';
-    clearMessages();
 
-    const shared = partner.interests && partner.interests.length ? ` (الاهتمامات: ${partner.interests.join('، ')})` : '';
-    addSystemMessage('تم العثور على شريك! ابدأ المحادثة' + shared);
+    const msgArea = document.getElementById('chat-messages');
+    const shared = partner.interests?.length ? ` • الاهتمامات: ${partner.interests.join('، ')}` : '';
+    msgArea.innerHTML = `<div class="bubble system">✨ تم الاتصال بنجاح! ابدأ المحادثة${shared}</div>`;
 
-    // الطرف ذو المعرّف الأكبر يبدأ بإنشاء عرض WebRTC
     const isInitiator = socket.id > peerId;
-    await setupPeerConnection(isInitiator);
+    await createPeer(isInitiator);
   });
 
-  async function setupPeerConnection(isInitiator) {
-    peerConnection = new RTCPeerConnection(rtcConfig);
+  async function createPeer(isInitiator) {
+    pc = new RTCPeerConnection(rtcConfig);
+    if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
 
-    if (localStream) {
-      localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
-    }
-
-    peerConnection.ontrack = (event) => {
-      document.getElementById('remote-video').srcObject = event.streams[0];
+    pc.ontrack = e => {
+      document.getElementById('remote-video').srcObject = e.streams[0];
     };
 
-    peerConnection.onicecandidate = (event) => {
-      if (event.candidate && currentPeerId) {
-        socket.emit('signal', { to: currentPeerId, data: { candidate: event.candidate } });
+    pc.onicecandidate = e => {
+      if (e.candidate && peerId) {
+        socket.emit('signal', { to: peerId, data: { candidate: e.candidate } });
       }
     };
 
     if (isInitiator) {
-      dataChannel = peerConnection.createDataChannel('chat');
-      setupDataChannel(dataChannel);
-      const offer = await peerConnection.createOffer();
-      await peerConnection.setLocalDescription(offer);
-      socket.emit('signal', { to: currentPeerId, data: { sdp: offer } });
+      dc = pc.createDataChannel('chat');
+      bindDataChannel(dc);
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      socket.emit('signal', { to: peerId, data: { sdp: offer } });
     } else {
-      peerConnection.ondatachannel = (event) => {
-        dataChannel = event.channel;
-        setupDataChannel(dataChannel);
+      pc.ondatachannel = e => {
+        dc = e.channel;
+        bindDataChannel(dc);
       };
     }
   }
 
-  function setupDataChannel(channel) {
+  function bindDataChannel(channel) {
     channel.onopen = () => {
       document.getElementById('msg-input').disabled = false;
       document.getElementById('send-btn').disabled = false;
     };
-    channel.onmessage = (event) => {
-      addMessage(event.data, 'partner');
+    channel.onmessage = e => {
+      playTone(720, 'triangle', 0.1);
+      appendBubble(e.data, 'them');
     };
     channel.onclose = () => {
       document.getElementById('msg-input').disabled = true;
@@ -298,92 +834,153 @@
   }
 
   socket.on('signal', async ({ from, data }) => {
-    if (from !== currentPeerId || !peerConnection) return;
+    if (from !== peerId || !pc) return;
     try {
       if (data.sdp) {
-        await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+        await pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
         if (data.sdp.type === 'offer') {
-          const answer = await peerConnection.createAnswer();
-          await peerConnection.setLocalDescription(answer);
-          socket.emit('signal', { to: currentPeerId, data: { sdp: answer } });
+          const ans = await pc.createAnswer();
+          await pc.setLocalDescription(ans);
+          socket.emit('signal', { to: peerId, data: { sdp: ans } });
         }
       } else if (data.candidate) {
-        await peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate));
+        await pc.addIceCandidate(new RTCIceCandidate(data.candidate));
       }
-    } catch (e) { console.error(e); }
+    } catch (e) {}
   });
 
   socket.on('partner-left', () => {
-    addSystemMessage('غادر الشريك المحادثة. اضغط "التالي" للبحث من جديد.');
-    document.getElementById('status-text').innerText = 'انتهت المحادثة';
-    resetConnection();
+    playTone(320, 'sine', 0.25);
+    appendBubble('👋 غادر الشريك المحادثة. اضغط على "التالي" للبحث من جديد.', 'system');
+    document.getElementById('conn-dot').classList.remove('online');
+    document.getElementById('conn-label').innerText = 'انتهت المحادثة';
+    document.getElementById('searching-overlay').style.display = 'flex';
+    document.getElementById('overlay-title').innerText = 'غادر الشريك المحادثة';
+    cleanupRTC();
   });
 
-  function sendMessage() {
+  function sendMsg() {
     const input = document.getElementById('msg-input');
     const text = input.value.trim();
-    if (!text || !dataChannel || dataChannel.readyState !== 'open') return;
-
-    dataChannel.send(text);
-    addMessage(text, 'me');
+    if (!text || !dc || dc.readyState !== 'open') return;
+    dc.send(text);
+    appendBubble(text, 'me');
     input.value = '';
   }
 
-  function nextPartner() {
-    socket.emit('leave-queue');
-    joinQueue();
+  function appendBubble(text, who) {
+    const area = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = `bubble ${who}`;
+    div.innerText = text;
+    area.appendChild(div);
+    area.scrollTop = area.scrollHeight;
   }
 
-  function stopChat() {
+  function skipPartner() {
     socket.emit('leave-queue');
-    resetConnection();
+    startSearch();
+  }
+
+  function exitRoom() {
+    socket.emit('leave-queue');
+    cleanupRTC();
+    disableFlash();
     if (localStream) {
       localStream.getTracks().forEach(t => t.stop());
       localStream = null;
     }
-    document.getElementById('chat-screen').style.display = 'none';
-    document.getElementById('setup-screen').style.display = 'block';
+    document.getElementById('room-view').style.display = 'none';
+    document.getElementById('landing-view').style.display = 'grid';
   }
 
-  function reportPartner() {
-    if (!currentPeerId) return;
-    const reason = prompt('اكتب سبب الإبلاغ عن هذا المستخدم:');
+  function reportUser() {
+    if (!peerId) return;
+    const reason = prompt('يرجى كتابة سبب الإبلاغ:');
     if (reason) {
-      socket.emit('report', { reportedId: currentPeerId, reason });
-      alert('تم إرسال البلاغ بنجاح.');
-      nextPartner();
+      socket.emit('report', { reportedId: peerId, reason });
+      alert('تم استلام البلاغ وسيتم مراجعته فوراً.');
+      skipPartner();
     }
   }
 
-  function resetConnection() {
-    currentPeerId = null;
-    if (dataChannel) { dataChannel.close(); dataChannel = null; }
-    if (peerConnection) { peerConnection.close(); peerConnection = null; }
+  function cleanupRTC() {
+    peerId = null;
+    if (dc) { dc.close(); dc = null; }
+    if (pc) { pc.close(); pc = null; }
     document.getElementById('remote-video').srcObject = null;
     document.getElementById('msg-input').disabled = true;
     document.getElementById('send-btn').disabled = true;
   }
 
-  function addMessage(text, type) {
-    const box = document.getElementById('messages');
-    const div = document.createElement('div');
-    div.className = `msg ${type}`;
-    div.innerText = text;
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
+  // أدوات الوسائط والفلاش
+  function toggleMic() {
+    if (!localStream) return;
+    micOn = !micOn;
+    localStream.getAudioTracks().forEach(t => t.enabled = micOn);
+    updateMediaIcons();
+  }
+  function toggleCam() {
+    if (!localStream) return;
+    camOn = !camOn;
+    localStream.getVideoTracks().forEach(t => t.enabled = camOn);
+    updateMediaIcons();
+  }
+  function updateMediaIcons() {
+    const m = document.getElementById('btn-mic');
+    const c = document.getElementById('btn-cam');
+    m.innerText = micOn ? '🎤' : '🔇';
+    m.classList.toggle('danger', !micOn);
+    c.innerText = camOn ? '📷' : '🚫';
+    c.classList.toggle('danger', !camOn);
   }
 
-  function addSystemMessage(text) {
-    const box = document.getElementById('messages');
-    const div = document.createElement('div');
-    div.className = 'msg sys';
-    div.innerText = text;
-    box.appendChild(div);
+  async function toggleFlash() {
+    flashActive = !flashActive;
+    document.getElementById('btn-flash').classList.toggle('flash-on', flashActive);
+    if (localStream) {
+      const track = localStream.getVideoTracks()[0];
+      const caps = track.getCapabilities ? track.getCapabilities() : {};
+      if (caps.torch) {
+        try {
+          await track.applyConstraints({ advanced: [{ torch: flashActive }] });
+          document.body.classList.remove('screen-flash');
+          return;
+        } catch (e) {}
+      }
+    }
+    document.body.classList.toggle('screen-flash', flashActive);
   }
 
-  function clearMessages() {
-    document.getElementById('messages').innerHTML = '';
+  function disableFlash() {
+    flashActive = false;
+    document.getElementById('btn-flash').classList.remove('flash-on');
+    document.body.classList.remove('screen-flash');
   }
+
+  async function flipCamera() {
+    if (mode !== 'video') return;
+    facingMode = facingMode === 'user' ? 'environment' : 'user';
+    disableFlash();
+    try {
+      await initMedia();
+      if (pc && localStream) {
+        const track = localStream.getVideoTracks()[0];
+        const sender = pc.getSenders().find(s => s.track?.kind === 'video');
+        if (sender) await sender.replaceTrack(track);
+      }
+    } catch (e) {
+      alert('الكاميرا الخلفية غير متوفرة على هذا الجهاز.');
+      facingMode = 'user';
+    }
+  }
+
+  // اختصار لوحة المفاتيح Esc للتخطي السريع
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.getElementById('room-view').style.display === 'flex') {
+      skipPartner();
+    }
+  });
 </script>
 
 </body>
