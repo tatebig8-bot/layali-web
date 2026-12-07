@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ليالي | Layali - دردشة فيديو ونصية عشوائية</title>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; }
+    .online-badge {
+      background: rgba(16, 185, 129, 0.15); color: var(--success);
+      padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    main { flex: 1; max-width: 1000px; width: 100%; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; }
+
+    /* شاشة البداية */
+    #setup-screen {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; max-width: 480px; margin: auto; width: 100%;
+    }
+    #setup-screen h2 { margin-bottom: 8px; font-size: 1.3rem; }
+    #setup-screen p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--muted); }
+    input, select {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-btn {
+      padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); cursor: pointer; font-weight: 600; transition: 0.2s;
+    }
+    .mode-btn.active { background: var(--primary); border-color: var(--primary); }
+    .btn-primary {
+      width: 100%; padding: 14px; border: none; border-radius: 10px;
+      background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700;
+      cursor: pointer; margin-top: 10px; transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    /* شاشة الدردشة */
+    #chat-screen { display: none; flex: 1; flex-direction: column; gap: 12px; }
+    .video-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .video-box {
+      position: relative; background: #000; border-radius: 14px; overflow: hidden;
+      aspect-ratio: 16 / 10; border: 1px solid var(--border);
+    }
+    video { width: 100%; height: 100%; object-fit: cover; }
+    #local-video { transform: scaleX(-1); }
+    .video-label {
+      position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.65);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.8rem;
+    }
+    .status-bar {
+      background: var(--card); padding: 10px 16px; border-radius: 10px;
+      border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.9rem;
+    }
+    .chat-box {
+      flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      display: flex; flex-direction: column; min-height: 260px; max-height: 400px; overflow: hidden;
+    }
+    .messages {
+      flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+    }
+    .msg { max-width: 78%; padding: 10px 14px; border-radius: 12px; font-size: 0.95rem; line-height: 1.4; word-wrap: break-word; }
+    .msg.me { align-self: flex-start; background: var(--primary); color: #fff; border-bottom-right-radius: 2px; }
+    .msg.partner { align-self: flex-end; background: var(--border); color: var(--text); border-bottom-left-radius: 2px; }
+    .msg.sys { align-self: center; background: transparent; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+    .controls { display: flex; gap: 8px; padding: 10px; background: rgba(15, 23, 42, 0.6); border-top: 1px solid var(--border); }
+    .controls input { flex: 1; }
+    .btn-action {
+      padding: 10px 16px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; color: #fff;
+    }
+    .btn-send { background: var(--primary); }
+    .btn-next { background: #f59e0b; color: #000; }
+    .btn-stop { background: var(--danger); }
+    .btn-report { background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
+
+    @media (max-width: 640px) {
+      .video-grid { grid-template-columns: 1fr; }
+      .video-box { aspect-ratio: 16 / 9; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ليالي • Layali</div>
+  <div class="online-badge"><span class="dot"></span> متصل الآن: <span id="online-count">0</span></div>
+</header>
+
+<main>
+  <!-- شاشة الإعدادات -->
+  <div id="setup-screen">
+    <h2>ابدأ محادثة جديدة</h2>
+    <p>تعرّف على أشخاص جدد حول العالم عبر الفيديو أو الدردشة النصية.</p>
+
+    <div class="form-group">
+      <label>نوع الدردشة</label>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="btn-mode-video" onclick="selectMode('video')">📹 فيديو ونص</button>
+        <button type="button" class="mode-btn" id="btn-mode-text" onclick="selectMode('text')">💬 نص فقط</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>الدولة (اختياري)</label>
+      <input type="text" id="country-input" placeholder="مثال: السعودية، مصر، الأردن..." />
+    </div>
+
+    <div class="form-group">
+      <label>الاهتمامات (افصل بينها بفاصلة)</label>
+      <input type="text" id="interests-input" placeholder="مثال: ألعاب، سفر، برمجة، موسيقى" />
+    </div>
+
+    <button class="btn-primary" onclick="startChat()">ابدأ البحث عن شريك</button>
+  </div>
+
+  <!-- شاشة الدردشة -->
+  <div id="chat-screen">
+    <div class="status-bar">
+      <span id="status-text">جاري البحث عن شريك مناسب...</span>
+      <button class="btn-report" id="report-btn" style="display:none;" onclick="reportPartner()">إبلاغ 🚩</button>
+    </div>
+
+    <div class="video-grid" id="video-section">
+      <div class="video-box">
+        <video id="remote-video" autoplay playsinline></video>
+        <div class="video-label">الشريك</div>
+      </div>
+      <div class="video-box">
+        <video id="local-video" autoplay playsinline muted></video>
+        <div class="video-label">أنت</div>
+      </div>
+    </div>
+
+    <div class="chat-box">
+      <div class="messages" id="messages"></div>
+      <div class="controls">
+        <button class="btn-action btn-stop" onclick="stopChat()">خروج</button>
+        <button class="btn-action btn-next" onclick="nextPartner()">التالي</button>
+        <input type="text" id="msg-input" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendMessage()" disabled />
+        <button class="btn-action btn-send" id="send-btn" onclick="sendMessage()" disabled>إرسال</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const SERVER_URL = 'https://layali-server.onrender.com';
+  const socket = io(SERVER_URL);
+
+  let mode = 'video';
+  let localStream = null;
+  let peerConnection = null;
+  let currentPeerId = null;
+  let dataChannel = null;
+
+  const rtcConfig = {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' }
+    ]
+  };
+
+  socket.on('online', (count) => {
+    document.getElementById('online-count').innerText = count;
+  });
+
+  function selectMode(selected) {
+    mode = selected;
+    document.getElementById('btn-mode-video').classList.toggle('active', mode === 'video');
+    document.getElementById('btn-mode-text').classList.toggle('active', mode === 'text');
+  }
+
+  async function startChat() {
+    if (mode === 'video') {
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById('local-video').srcObject = localStream;
+        document.getElementById('video-section').style.display = 'grid';
+      } catch (err) {
+        alert('تعذر الوصول للكاميرا أو الميكروفون. سيتم التحويل للدردشة النصية.');
+        selectMode('text');
+        document.getElementById('video-section').style.display = 'none';
+      }
+    } else {
+      document.getElementById('video-section').style.display = 'none';
+    }
+
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('chat-screen').style.display = 'flex';
+    joinQueue();
+  }
+
+  function joinQueue() {
+    resetConnection();
+    const country = document.getElementById('country-input').value.trim();
+    const interestsRaw = document.getElementById('interests-input').value;
+    const interests = interestsRaw.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+
+    document.getElementById('status-text').innerText = 'جاري البحث عن شريك...';
+    document.getElementById('report-btn').style.display = 'none';
+    clearMessages();
+    addSystemMessage('جاري البحث عن شخص متصل...');
+
+    socket.emit('join-queue', { mode, country, interests });
+  }
+
+  socket.on('waiting', () => {
+    document.getElementById('status-text').innerText = 'في قائمة الانتظار...';
+  });
+
+  socket.on('matched', async ({ peerId, partner }) => {
+    currentPeerId = peerId;
+    document.getElementById('status-text').innerText = 'متصل الآن' + (partner.country ? ` • ${partner.country}` : '');
+    document.getElementById('report-btn').style.display = 'inline-block';
+    clearMessages();
+
+    const shared = partner.interests && partner.interests.length ? ` (الاهتمامات: ${partner.interests.join('، ')})` : '';
+    addSystemMessage('تم العثور على شريك! ابدأ المحادثة' + shared);
+
+    // الطرف ذو المعرّف الأكبر يبدأ بإنشاء عرض WebRTC
+    const isInitiator = socket.id > peerId;
+    await setupPeerConnection(isInitiator);
+  });
+
+  async function setupPeerConnection(isInitiator) {
+    peerConnection = new RTCPeerConnection(rtcConfig);
+
+    if (localStream) {
+      localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+    }
+
+    peerConnection.ontrack = (event) => {
+      document.getElementById('remote-video').srcObject = event.streams[0];
+    };
+
+    peerConnection.onicecandidate = (event) => {
+      if (event.candidate && currentPeerId) {
+        socket.emit('signal', { to: currentPeerId, data: { candidate: event.candidate } });
+      }
+    };
+
+    if (isInitiator) {
+      dataChannel = peerConnection.createDataChannel('chat');
+      setupDataChannel(dataChannel);
+      const offer = await peerConnection.createOffer();
+      await peerConnection.setLocalDescription(offer);
+      socket.emit('signal', { to: currentPeerId, data: { sdp: offer } });
+    } else {
+      peerConnection.ondatachannel = (event) => {
+        dataChannel = event.channel;
+        setupDataChannel(dataChannel);
+      };
+    }
+  }
+
+  function setupDataChannel(channel) {
+    channel.onopen = () => {
+      document.getElementById('msg-input').disabled = false;
+      document.getElementById('send-btn').disabled = false;
+    };
+    channel.onmessage = (event) => {
+      addMessage(event.data, 'partner');
+    };
+    channel.onclose = () => {
+      document.getElementById('msg-input').disabled = true;
+      document.getElementById('send-btn').disabled = true;
+    };
+  }
+
+  socket.on('signal', async ({ from, data }) => {
+    if (from !== currentPeerId || !peerConnection) return;
+    try {
+      if (data.sdp) {
+        await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+        if (data.sdp.type === 'offer') {
+          const answer = await peerConnection.createAnswer();
+          await peerConnection.setLocalDescription(answer);
+          socket.emit('signal', { to: currentPeerId, data: { sdp: answer } });
+        }
+      } else if (data.candidate) {
+        await peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate));
+      }
+    } catch (e) { console.error(e); }
+  });
+
+  socket.on('partner-left', () => {
+    addSystemMessage('غادر الشريك المحادثة. اضغط "التالي" للبحث من جديد.');
+    document.getElementById('status-text').innerText = 'انتهت المحادثة';
+    resetConnection();
+  });
+
+  function sendMessage() {
+    const input = document.getElementById('msg-input');
+    const text = input.value.trim();
+    if (!text || !dataChannel || dataChannel.readyState !== 'open') return;
+
+    dataChannel.send(text);
+    addMessage(text, 'me');
+    input.value = '';
+  }
+
+  function nextPartner() {
+    socket.emit('leave-queue');
+    joinQueue();
+  }
+
+  function stopChat() {
+    socket.emit('leave-queue');
+    resetConnection();
+    if (localStream) {
+      localStream.getTracks().forEach(t => t.stop());
+      localStream = null;
+    }
+    document.getElementById('chat-screen').style.display = 'none';
+    document.getElementById('setup-screen').style.display = 'block';
+  }
+
+  function reportPartner() {
+    if (!currentPeerId) return;
+    const reason = prompt('اكتب سبب الإبلاغ عن هذا المستخدم:');
+    if (reason) {
+      socket.emit('report', { reportedId: currentPeerId, reason });
+      alert('تم إرسال البلاغ بنجاح.');
+      nextPartner();
+    }
+  }
+
+  function resetConnection() {
+    currentPeerId = null;
+    if (dataChannel) { dataChannel.close(); dataChannel = null; }
+    if (peerConnection) { peerConnection.close(); peerConnection = null; }
+    document.getElementById('remote-video').srcObject = null;
+    document.getElementById('msg-input').disabled = true;
+    document.getElementById('send-btn').disabled = true;
+  }
+
+  function addMessage(text, type) {
+    const box = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = `msg ${type}`;
+    div.innerText = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function addSystemMessage(text) {
+    const box = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = 'msg sys';
+    div.innerText = text;
+    box.appendChild(div);
+  }
+
+  function clearMessages() {
+    document.getElementById('messages').innerHTML = '';
+  }
+</script>
+
+</body>
+</html>
