@@ -6,9 +6,9 @@
   <title>ليالي .layali — تحدّث مع غرباء، فورا.</title>
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
-    /* الثيمات والألوان (الافتراضي: هوية Nightcap الزمردية) */
+    /* الثيمات والألوان */
     :root, [data-theme="emerald"] {
       --bg-base: #080d0a;
       --bg-surface: #0e1611;
@@ -70,12 +70,11 @@
     :root {
       --danger: #ef4444;
       --success: #34d399;
-      --flash-color: #ffffff;
-      --flash-opacity: 0.9;
+      --flash-color: #fff6e5;
+      --flash-opacity: 0.92;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -88,7 +87,6 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* هالة الإضاءة الخلفية المتحركة */
     .ambient-glow {
       position: fixed;
       top: -120px;
@@ -106,17 +104,17 @@
       100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
     }
 
-    /* إطار الفلاش المحيطي (Ring Light) - بدون تغطية المحتوى أو الأزرار */
+    /* إضاءة سناب شات المحيطية الاختيارية (Snapchat Ring Light) */
     #ring-light-overlay {
       display: none;
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 5;
-      border: 18px solid var(--flash-color);
-      box-shadow: inset 0 0 36px rgba(255, 255, 255, 0.45);
+      z-index: 75;
+      border: 26px solid var(--flash-color);
+      box-shadow: inset 0 0 65px var(--flash-color), inset 0 0 22px rgba(255,255,255,0.85);
       opacity: var(--flash-opacity);
-      transition: opacity 0.2s ease, border-color 0.2s ease;
+      transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     body.screen-flash #ring-light-overlay { display: block; }
 
@@ -138,30 +136,42 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       text-decoration: none;
       color: var(--text-main);
       font-weight: 900;
       font-size: 1.35rem;
       letter-spacing: -0.5px;
     }
-    .brand .moon { color: var(--accent); font-size: 1.25rem; }
+    .brand-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      overflow: hidden;
+    }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
+      gap: 5px;
+      padding: 6px 12px;
       border-radius: 99px;
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-main);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
@@ -181,23 +191,23 @@
     }
     .explore-link:hover { color: var(--accent); }
 
-    /* قائمة الألوان المنبثقة */
-    .theme-popover {
+    /* القوائم المنبثقة (الألوان + اللغات) */
+    .popover-menu {
       display: none;
       position: fixed;
       top: 70px;
-      left: 18px;
+      inset-inline-end: 18px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
-      width: 220px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      width: 230px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
       z-index: 90;
       flex-direction: column;
       gap: 10px;
     }
-    .theme-popover.open { display: flex; }
+    .popover-menu.open { display: flex; }
     .theme-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .swatch-btn {
       aspect-ratio: 1;
@@ -212,8 +222,13 @@
       border-top: 1px solid var(--border); padding-top: 8px;
       font-size: 0.78rem; color: var(--text-muted); font-weight: 700;
     }
+    .lang-opt {
+      width: 100%; text-align: start; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid transparent; background: transparent; color: var(--text-main);
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .lang-opt:hover, .lang-opt.active { background: var(--accent-dim); border-color: var(--accent-border); color: var(--accent); }
 
-    /* الحاوية الرئيسية */
     .container {
       width: 100%;
       max-width: 720px;
@@ -223,10 +238,10 @@
       z-index: 1;
     }
 
-    /* ================= القسم الأول: الهيرو ================= */
+    /* الهيرو */
     .hero-section {
       padding: 18px 0 28px;
-      text-align: right;
+      text-align: start;
     }
 
     .badge-18 {
@@ -260,7 +275,6 @@
       margin-bottom: 24px;
     }
 
-    /* أزرار البداية الرئيسية */
     .cta-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -320,7 +334,6 @@
     }
     .filter-link:hover { color: var(--accent); }
 
-    /* درج الفلاتر القابل للفتح */
     .filters-drawer {
       display: none;
       background: var(--bg-card);
@@ -381,7 +394,6 @@
     .trust-item { display: flex; align-items: center; gap: 6px; }
     .trust-item .check { color: var(--accent); }
 
-    /* بطاقة الترحيب السريع */
     .welcome-banner {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -402,7 +414,7 @@
       font-size: 1.3rem; font-weight: 900; flex-shrink: 0;
     }
 
-    /* ================= بطاقة المعاينة التفاعلية ================= */
+    /* بطاقة المعاينة التفاعلية */
     .preview-showcase {
       margin-top: 34px;
       background: var(--bg-card);
@@ -450,6 +462,7 @@
     }
     .preview-visual.filter-warm { filter: sepia(0.28) saturate(1.25) brightness(1.03); }
     .preview-visual.filter-bw { filter: grayscale(1) contrast(1.15); }
+    .preview-visual.filter-glow { filter: brightness(1.12) contrast(1.06) saturate(1.18); }
 
     .preview-caption h3 { font-size: 1.65rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
     .preview-caption p { font-size: 0.86rem; color: rgba(255,255,255,0.75); }
@@ -477,7 +490,6 @@
     .filter-pill.active { background: #fff; color: #080d0a; border-color: #fff; }
     .filter-pill .f-dot { width: 10px; height: 10px; border-radius: 50%; }
 
-    /* بطاقة سؤال بداية المحادثة الكريمية */
     .icebreaker-card {
       background: var(--cream-card);
       color: var(--cream-text);
@@ -502,7 +514,7 @@
     }
     .icebreaker-q { font-size: 1.15rem; font-weight: 900; }
 
-    /* ================= قسم كيف يعمل ================= */
+    /* قسم كيف يعمل */
     .section-block { margin-top: 52px; }
     .section-heading { font-size: 2rem; font-weight: 900; margin-bottom: 20px; color: var(--text-main); }
 
@@ -522,7 +534,7 @@
     .step-item h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 8px; }
     .step-item p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
 
-    /* ================= بطاقة Boost الترويجية ================= */
+    /* بطاقة Boost */
     .boost-card {
       margin-top: 40px;
       background: var(--bg-card);
@@ -546,10 +558,8 @@
     }
     .boost-ticket .price { font-size: 1.5rem; font-weight: 900; margin: 6px 0; }
 
-    /* ================= الأسئلة الشائعة (FAQ Accordion) ================= */
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-    }
+    /* الأسئلة الشائعة */
+    .faq-item { border-bottom: 1px solid var(--border); }
     .faq-q {
       width: 100%;
       background: none;
@@ -562,7 +572,7 @@
       font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      text-align: right;
+      text-align: start;
     }
     .faq-q .plus { color: var(--accent); font-size: 1.3rem; transition: transform 0.25s; }
     .faq-item.open .faq-q .plus { transform: rotate(45deg); }
@@ -593,7 +603,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      z-index: 20;
+      z-index: 80;
       position: relative;
     }
     .room-status-pill {
@@ -609,7 +619,6 @@
       gap: 8px;
     }
 
-    /* حقل رسالة الترحيب التلقائية (Intro) */
     .intro-bar {
       margin: 10px auto 0;
       width: 100%;
@@ -619,7 +628,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 8px 12px;
-      z-index: 20;
+      z-index: 80;
       position: relative;
     }
     .intro-bar label { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 3px; }
@@ -629,7 +638,6 @@
       font-size: 0.85rem; outline: none;
     }
 
-    /* مسرح الفيديو الكامل */
     .video-stage {
       position: absolute;
       inset: 0;
@@ -644,50 +652,63 @@
     .pip-camera {
       position: absolute;
       top: 132px;
-      left: 20px;
+      inset-inline-end: 20px;
       width: 112px;
       aspect-ratio: 3 / 4;
       border-radius: 16px;
       overflow: hidden;
       border: 2px solid var(--accent-border);
       background: #0e1611;
-      z-index: 22;
+      z-index: 80;
       box-shadow: 0 12px 30px rgba(0,0,0,0.75);
     }
-    #local-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    #local-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); transition: filter 0.2s ease; }
 
-    /* قائمة المؤثرات والفلاش (Effects) */
+    /* قائمة المؤثرات والفلاتر وإضاءة سناب شات (Effects Drawer) */
     .effects-drawer {
       display: none;
       position: absolute;
       bottom: 92px;
-      left: 20px;
-      right: 20px;
-      max-width: 440px;
+      left: 16px;
+      right: 16px;
+      max-width: 480px;
       margin: 0 auto;
       background: rgba(14, 22, 17, 0.96);
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      z-index: 30;
+      border-radius: 22px;
+      padding: 16px;
+      z-index: 85;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+      gap: 14px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.85);
+      max-height: 60dvh;
+      overflow-y: auto;
     }
     .effects-drawer.open { display: flex; }
-    .eff-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .eff-section-title { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .eff-chips-wrap { display: flex; gap: 6px; flex-wrap: wrap; }
     .eff-chip {
-      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg-base); color: var(--text-main); font-size: 0.78rem;
       font-weight: 700; cursor: pointer;
     }
     .eff-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
-    /* صندوق الرسائل النصية العائم فوق الأسفل */
+    .flash-color-dots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .f-color-dot {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); cursor: pointer;
+    }
+    .f-color-dot.active { border-color: var(--accent); transform: scale(1.15); }
+
+    .sliders-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; background: rgba(0,0,0,0.25); padding: 10px; border-radius: 12px; }
+    .slider-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.76rem; color: var(--text-muted); }
+    .slider-line input[type="range"] { flex: 1; accent-color: var(--accent); }
+
+    /* صندوق الرسائل النصية */
     .chat-overlay-box {
       position: relative;
-      z-index: 20;
+      z-index: 80;
       width: 100%;
       max-width: 540px;
       margin: auto auto 10px;
@@ -696,7 +717,7 @@
       gap: 8px;
     }
     .messages-scroll {
-      max-height: 26dvh;
+      max-height: 24dvh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -735,7 +756,7 @@
     /* شريط التحكم السفلي */
     .room-bottom-dock {
       position: relative;
-      z-index: 25;
+      z-index: 80;
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
@@ -747,6 +768,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
     .effects-btn {
       background: rgba(18, 28, 22, 0.92);
@@ -792,7 +814,6 @@
     }
     .round-ctrl.off { background: var(--danger); border-color: var(--danger); }
 
-    /* الفوتر */
     footer {
       border-top: 1px solid var(--border);
       padding: 24px 18px;
@@ -802,7 +823,6 @@
     }
     footer a { color: var(--text-main); text-decoration: none; margin: 0 8px; cursor: pointer; font-weight: 700; }
 
-    /* نافذة السياسات */
     .modal-bg {
       display: none; position: fixed; inset: 0;
       background: rgba(0,0,0,0.82); backdrop-filter: blur(8px);
@@ -817,9 +837,10 @@
     .modal-body { padding: 18px 20px; overflow-y: auto; font-size: 0.88rem; line-height: 1.75; color: var(--text-muted); }
     .modal-body h4 { color: var(--text-main); margin: 10px 0 4px; }
 
-    @media (max-width: 520px) {
-      .hero-title { font-size: 2.55rem; }
+    @media (max-width: 540px) {
+      .hero-title { font-size: 2.5rem; }
       .cta-grid { grid-template-columns: 1fr; }
+      .explore-link { display: none; }
     }
   </style>
 </head>
@@ -831,63 +852,72 @@
 <!-- الهيدر العلوي -->
 <header>
   <a class="brand" href="#">
-    <span class="moon">🌙</span>
-    <span>.layali</span>
+    <span class="brand-logo-box" id="brand-logo-container">🌙</span>
+    <span id="brand-name-text">.layali</span>
   </a>
 
   <div class="header-left">
-    <a class="explore-link" href="#how-it-works">استكشف ↓</a>
-    <button class="pill-btn" onclick="toggleThemeMenu()">🎨 الألوان</button>
-    <button class="pill-btn" onclick="scrollToBoost()"><span class="bolt">⚡</span> تعزيز</button>
+    <a class="explore-link" href="#how-it-works" data-i18n="nav_explore">استكشف ↓</a>
+    <button class="pill-btn" onclick="toggleMenu('lang-menu')">🌐 <span id="current-lang-code">AR</span></button>
+    <button class="pill-btn" onclick="toggleMenu('theme-menu')">🎨 <span data-i18n="nav_colors">الألوان</span></button>
+    <button class="pill-btn" onclick="scrollToBoost()"><span class="bolt">⚡</span> <span data-i18n="nav_boost">تعزيز</span></button>
   </div>
 </header>
 
+<!-- قائمة اللغات التلقائية واليدوية -->
+<div class="popover-menu" id="lang-menu">
+  <div style="font-size:0.78rem; font-weight:800; color:var(--text-muted);" data-i18n="select_lang">اختر اللغة (تلقائي حسب موقعك):</div>
+  <button class="lang-opt" data-lang="ar" onclick="setLanguage('ar')"><span>العربية (تلقائي)</span><span>🇸🇦</span></button>
+  <button class="lang-opt" data-lang="en" onclick="setLanguage('en')"><span>English</span><span>🇺🇸</span></button>
+  <button class="lang-opt" data-lang="fr" onclick="setLanguage('fr')"><span>Français</span><span>🇫🇷</span></button>
+  <button class="lang-opt" data-lang="tr" onclick="setLanguage('tr')"><span>Türkçe</span><span>🇹🇷</span></button>
+  <button class="lang-opt" data-lang="es" onclick="setLanguage('es')"><span>Español</span><span>🇪🇸</span></button>
+</div>
+
 <!-- قائمة تخصيص الألوان -->
-<div class="theme-popover" id="theme-menu">
-  <div style="font-size:0.8rem; font-weight:800;">اختر لون الواجهة:</div>
+<div class="popover-menu" id="theme-menu">
+  <div style="font-size:0.8rem; font-weight:800;" data-i18n="theme_title">اختر لون الواجهة:</div>
   <div class="theme-swatches">
-    <button class="swatch-btn" style="background:#c2f5d3" onclick="setTheme('emerald')" title="زمردي"></button>
-    <button class="swatch-btn" style="background:#d8b4fe" onclick="setTheme('violet')" title="بنفسجي"></button>
-    <button class="swatch-btn" style="background:#7dd3fc" onclick="setTheme('ocean')" title="سماوي"></button>
-    <button class="swatch-btn" style="background:#fde68a" onclick="setTheme('gold')" title="ذهبي"></button>
+    <button class="swatch-btn" style="background:#c2f5d3" onclick="setTheme('emerald')"></button>
+    <button class="swatch-btn" style="background:#d8b4fe" onclick="setTheme('violet')"></button>
+    <button class="swatch-btn" style="background:#7dd3fc" onclick="setTheme('ocean')"></button>
+    <button class="swatch-btn" style="background:#fde68a" onclick="setTheme('gold')"></button>
   </div>
   <div class="custom-color-line">
-    <span>لون مخصص حر:</span>
+    <span data-i18n="theme_custom">لون مخصص حر:</span>
     <input type="color" value="#c2f5d3" oninput="applyCustomAccent(this.value)" />
   </div>
 </div>
 
 <!-- المحتوى الرئيسي -->
 <div class="container" id="landing-page">
-  <!-- الهيرو -->
   <section class="hero-section">
     <div class="badge-18">
       <span class="dot"></span>
-      <span>مجاني / +18 • <strong id="online-count" style="color:var(--text-main)">39</strong> متصل</span>
+      <span><span data-i18n="badge_free">مجاني / +18</span> • <strong id="online-count" style="color:var(--text-main)">42</strong> <span data-i18n="badge_online">متصل</span></span>
     </div>
 
-    <h1 class="hero-title">تحدّث مع<br>غرباء، فورا.</h1>
-    <p class="hero-sub">بدون حساب. بدون تعقيدات. محادثات حقيقية فقط.</p>
+    <h1 class="hero-title" data-i18n="hero_title">تحدّث مع<br>غرباء، فورا.</h1>
+    <p class="hero-sub" data-i18n="hero_sub">بدون حساب. بدون تعقيدات. محادثات حقيقية فقط.</p>
 
     <div class="cta-grid">
       <button class="btn-primary-mint" onclick="launchChat('video')">
-        <span>📹</span> ابدأ دردشة الفيديو
+        <span>📹</span> <span data-i18n="btn_video">ابدأ دردشة الفيديو</span>
       </button>
       <button class="btn-secondary-dark" onclick="launchChat('text')">
-        <span>💬</span> دردشة نصية
+        <span>💬</span> <span data-i18n="btn_text">دردشة نصية</span>
       </button>
     </div>
 
     <div class="filter-toggle-row">
       <button class="filter-link" onclick="toggleFilters()">
-        <span>🎛️</span> اضبط الفلاتر أولاً ←
+        <span>🎛️</span> <span data-i18n="btn_filters">اضبط الفلاتر أولاً ←</span>
       </button>
     </div>
 
-    <!-- درج الفلاتر -->
     <div class="filters-drawer" id="filters-drawer">
       <div class="filter-field">
-        <label>الدولة المفضلة (اختياري)</label>
+        <label data-i18n="filter_country_lbl">الدولة المفضلة (اختياري)</label>
         <input type="text" id="country-input" class="dark-input" list="countries-list" placeholder="مثال: السعودية، مصر، الأردن..." />
         <datalist id="countries-list">
           <option value="السعودية">
@@ -899,29 +929,31 @@
         </datalist>
       </div>
       <div class="filter-field" style="margin-bottom:0;">
-        <label>الاهتمامات (اكتب الاهتمام واضغط Enter)</label>
+        <label data-i18n="filter_tags_lbl">الاهتمامات (اكتب الاهتمام واضغط Enter)</label>
         <div class="tags-box" onclick="document.getElementById('tag-input').focus()">
           <div id="tags-list" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
-          <input type="text" id="tag-input" placeholder="موسيقى، ألعاب، سفر..." onkeydown="handleTagKey(event)" />
+          <input type="text" id="tag-input" placeholder="..." onkeydown="handleTagKey(event)" />
         </div>
       </div>
     </div>
 
     <p class="terms-note">
-      بالبدء، تؤكد أنك <strong>+18</strong> وتوافق على <a onclick="openLegal('terms')">الشروط</a> و<a onclick="openLegal('privacy')">سياسة الخصوصية</a>، بما يشمل الإشراف الآلي.
+      <span data-i18n="terms_prefix">بالبدء، تؤكد أنك <strong>+18</strong> وتوافق على</span>
+      <a onclick="openLegal('terms')" data-i18n="terms_link">الشروط</a>
+      <span data-i18n="terms_and">و</span>
+      <a onclick="openLegal('privacy')" data-i18n="privacy_link">سياسة الخصوصية</a>.
     </p>
 
     <div class="trust-strip">
-      <div class="trust-item"><span class="check">🛡️</span> مُشرف بالذكاء الاصطناعي</div>
-      <div class="trust-item"><span class="check">✓</span> مجهول الهوية</div>
-      <div class="trust-item"><span class="check">🔦</span> إضاءة فلاش ذكية</div>
+      <div class="trust-item"><span class="check">🛡️</span> <span data-i18n="trust_ai">مُشرف بالذكاء الاصطناعي</span></div>
+      <div class="trust-item"><span class="check">✓</span> <span data-i18n="trust_anon">مجهول الهوية</span></div>
+      <div class="trust-item"><span class="check">🔦</span> <span data-i18n="trust_flash">إضاءة سناب شات اختيارية</span></div>
     </div>
 
-    <!-- بطاقة الترحيب -->
     <div class="welcome-banner" onclick="launchChat('video')">
       <div>
-        <div style="font-weight:900; font-size:0.95rem;">أهلاً بعودتك. اجعل المكان مكانك.</div>
-        <div style="font-size:0.78rem; color:var(--text-muted);">إعدادات محفوظة • اتصال مباشر مشفّر P2P</div>
+        <div style="font-weight:900; font-size:0.95rem;" data-i18n="welcome_title">أهلاً بعودتك. اجعل المكان مكانك.</div>
+        <div style="font-size:0.78rem; color:var(--text-muted);" data-i18n="welcome_sub">إعدادات محفوظة • اتصال مباشر مشفّر P2P</div>
       </div>
       <div class="welcome-icon">✳</div>
     </div>
@@ -931,10 +963,10 @@
   <section class="preview-showcase">
     <div class="preview-top-bar">
       <div class="preview-tabs">
-        <button class="p-tab active" onclick="setPreviewMode(this, 'video')">📹 فيديو</button>
-        <button class="p-tab" onclick="setPreviewMode(this, 'text')">💬 نص</button>
+        <button class="p-tab active" onclick="setPreviewMode(this, 'video')">📹 <span data-i18n="tab_video">فيديو</span></button>
+        <button class="p-tab" onclick="setPreviewMode(this, 'text')">💬 <span data-i18n="tab_text">نص</span></button>
       </div>
-      <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">لمحة عن ليالي</span>
+      <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;" data-i18n="preview_badge">لمحة عن ليالي</span>
     </div>
 
     <div class="preview-visual" id="preview-box">
@@ -943,27 +975,29 @@
       </div>
 
       <div class="preview-caption">
-        <h3>أهلاً بك.</h3>
-        <p>تبدأ المحادثة الجميلة بقليل من الفضول.</p>
+        <h3 data-i18n="preview_hi">أهلاً بك.</h3>
+        <p data-i18n="preview_desc">تبدأ المحادثة الجميلة بقليل من الفضول.</p>
       </div>
 
       <div class="filter-pills-row">
         <button class="filter-pill active" onclick="setPreviewFilter('none', this)">
-          <span class="f-dot" style="background:#6ee7b7"></span> طبيعي
+          <span class="f-dot" style="background:#6ee7b7"></span> <span data-i18n="f_natural">طبيعي</span>
         </button>
         <button class="filter-pill" onclick="setPreviewFilter('filter-warm', this)">
-          <span class="f-dot" style="background:#f59e0b"></span> دافئ
+          <span class="f-dot" style="background:#f59e0b"></span> <span data-i18n="f_warm">دافئ</span>
+        </button>
+        <button class="filter-pill" onclick="setPreviewFilter('filter-glow', this)">
+          <span class="f-dot" style="background:#f472b6"></span> <span data-i18n="f_soft">ناعم</span>
         </button>
         <button class="filter-pill" onclick="setPreviewFilter('filter-bw', this)">
-          <span class="f-dot" style="background:#9ca3af"></span> أبيض وأسود
+          <span class="f-dot" style="background:#9ca3af"></span> <span data-i18n="f_bw">أبيض وأسود</span>
         </button>
       </div>
     </div>
 
-    <!-- بطاقة بداية المحادثة التفاعلية -->
     <div class="icebreaker-card" onclick="nextIcebreaker()">
       <div class="icebreaker-top">
-        <span>⚡ اختر بداية لمحادثتك (اضغط للتغيير)</span>
+        <span data-i18n="ice_hint">⚡ اختر بداية لمحادثتك (اضغط للتغيير)</span>
         <span id="icebreaker-idx">01 / 05</span>
       </div>
       <div class="icebreaker-q" id="icebreaker-text">ما الأغنية التي تحسّن مزاجك فوراً؟</div>
@@ -972,155 +1006,180 @@
 
   <!-- قسم كيف يعمل -->
   <section class="section-block" id="how-it-works">
-    <h2 class="section-heading">كيف يعمل</h2>
+    <h2 class="section-heading" data-i18n="how_heading">كيف يعمل</h2>
 
     <div class="step-item">
       <div class="step-top"><span>⚡</span><span>01</span></div>
-      <h3>اضغط على ابدأ</h3>
-      <p>ضغطة واحدة تؤكد أنك +18 وتقبل الشروط. تُحفظ موافقتك تلقائياً — بدون حساب ولا تسجيل.</p>
+      <h3 data-i18n="step1_t">اضغط على ابدأ</h3>
+      <p data-i18n="step1_d">ضغطة واحدة تؤكد أنك +18 وتقبل الشروط. تُحفظ موافقتك تلقائياً — بدون حساب ولا تسجيل.</p>
     </div>
 
     <div class="step-item">
       <div class="step-top"><span>📹</span><span>02</span></div>
-      <h3>اسمح بالوصول إلى كاميرتك</h3>
-      <p>يطلب المتصفح الإذن مرة واحدة. يمكنك التحكم بإضاءة الفلاش والفلاتر وتحديد الدولة والاهتمامات قبل أو أثناء المطابقة.</p>
+      <h3 data-i18n="step2_t">اسمح بالوصول إلى كاميرتك</h3>
+      <p data-i18n="step2_d">يمكنك تفعيل إضاءة سناب شات الاختيارية، واختيار فلاتر مخصصة للكاميرا، وتحديد الدولة والاهتمامات قبل أو أثناء المطابقة.</p>
     </div>
 
     <div class="step-item">
       <div class="step-top"><span>🛡️</span><span>03</span></div>
-      <h3>تحدّث، بإشراف ذكي</h3>
-      <p>تتصل في ثوانٍ عبر اتصال مشفّر مباشر (P2P)، مع إمكانية الإبلاغ بنقرة واحدة والتخطي الفوري.</p>
+      <h3 data-i18n="step3_t">تحدّث، بإشراف ذكي</h3>
+      <p data-i18n="step3_d">تتصل في ثوانٍ عبر اتصال مشفّر مباشر (P2P)، مع إمكانية الإبلاغ بنقرة واحدة والتخطي الفوري.</p>
     </div>
   </section>
 
   <!-- بطاقة Boost -->
   <section class="boost-card" id="boost-section">
-    <div class="boost-tag">⚡ تعزيز</div>
-    <h2>عزّز مطابقاتك مع Boost</h2>
-    <p>احصل على أولوية في قائمة الانتظار ومطابقة أسرع مع أشخاص يشاركونك نفس الاهتمامات والدولة.</p>
-    <button class="btn-primary-mint" style="width:auto; padding:12px 24px;" onclick="launchChat('video')">
+    <div class="boost-tag">⚡ <span data-i18n="nav_boost">تعزيز</span></div>
+    <h2 data-i18n="boost_t">عزّز مطابقاتك مع Boost</h2>
+    <p data-i18n="boost_d">احصل على أولوية في قائمة الانتظار ومطابقة أسرع مع أشخاص يشاركونك نفس الاهتمامات والدولة.</p>
+    <button class="btn-primary-mint" style="width:auto; padding:12px 24px;" onclick="launchChat('video')" data-i18n="boost_btn">
       تعزيز ←
     </button>
 
     <div class="boost-ticket">
       <div style="font-size:0.75rem; font-weight:800; color:#5c6660;">LAYALI / BOOST</div>
-      <div class="price">15 دقيقة / مجاناً الآن</div>
+      <div class="price" data-i18n="boost_price">15 دقيقة / مجاناً الآن</div>
       <div style="border-top:1px dashed #ccc; margin:8px 0;"></div>
-      <div style="font-size:0.75rem; color:#5c6660;">بدون اشتراك. بدون تجديد تلقائي.</div>
+      <div style="font-size:0.75rem; color:#5c6660;" data-i18n="boost_sub">بدون اشتراك. بدون تجديد تلقائي.</div>
     </div>
   </section>
 
   <!-- الأسئلة الشائعة -->
   <section class="section-block">
-    <h2 class="section-heading">الأسئلة الشائعة</h2>
+    <h2 class="section-heading" data-i18n="faq_heading">الأسئلة الشائعة</h2>
 
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
-        <span>هل منصة ليالي مجانية؟</span><span class="plus">+</span>
+        <span data-i18n="faq1_q">هل منصة ليالي مجانية؟</span><span class="plus">+</span>
       </button>
-      <div class="faq-a">نعم، دردشة الفيديو والدردشة النصية المباشرة مجانية بالكامل للجميع دون أي اشتراكات إجبارية.</div>
+      <div class="faq-a" data-i18n="faq1_a">نعم، دردشة الفيديو والدردشة النصية المباشرة مجانية بالكامل للجميع دون أي اشتراكات إجبارية.</div>
     </div>
 
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
-        <span>هل أحتاج إلى إنشاء حساب؟</span><span class="plus">+</span>
+        <span data-i18n="faq2_q">هل أحتاج إلى إنشاء حساب؟</span><span class="plus">+</span>
       </button>
-      <div class="faq-a">لا، لا نطلب بريدك الإلكتروني أو رقم هاتفك أو أي تسجيل دخول. اضغط على ابدأ وادخل فوراً.</div>
+      <div class="faq-a" data-i18n="faq2_a">لا، لا نطلب بريدك الإلكتروني أو رقم هاتفك أو أي تسجيل دخول. اضغط على ابدأ وادخل فوراً.</div>
     </div>
 
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
-        <span>هل تتوفر إضاءة فلاش ومؤثرات فيديو؟</span><span class="plus">+</span>
+        <span data-i18n="faq3_q">كيف تعمل إضاءة سناب شات والفلاتر المخصصة؟</span><span class="plus">+</span>
       </button>
-      <div class="faq-a">نعم، يمكنك تشغيل فلاش الكاميرا الخلفية أو إضاءة الشاشة المحيطية (Ring Light) للسيلفي مع فلاتر ألوان مباشرة أثناء المكالمة.</div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span>هل المنصة مخصصة للبالغين +18 فقط؟</span><span class="plus">+</span>
-      </button>
-      <div class="faq-a">نعم، يُشترط أن يكون عمر المستخدم 18 عاماً أو أكثر لاستخدام المنصة.</div>
+      <div class="faq-a" data-i18n="faq3_a">أثناء المكالمة اضغط على زر (المؤثرات والفلاش) لتفعيل إضاءة الشاشة المحيطية باللون والسطوع الذي تفضله، وتطبيق فلاتر مخصصة للكاميرا.</div>
     </div>
   </section>
 </div>
 
 <footer>
-  <div>© 2026 منصة <strong>ليالي (.layali)</strong> — جميع الحقوق محفوظة</div>
+  <div>© 2026 <strong>.layali</strong></div>
   <div style="margin-top:8px;">
-    <a onclick="openLegal('privacy')">سياسة الخصوصية</a> •
-    <a onclick="openLegal('terms')">شروط الاستخدام</a> •
-    <a onclick="openLegal('safety')">دليل الأمان</a>
+    <a onclick="openLegal('privacy')" data-i18n="privacy_link">سياسة الخصوصية</a> •
+    <a onclick="openLegal('terms')" data-i18n="terms_link">شروط الاستخدام</a> •
+    <a onclick="openLegal('safety')" data-i18n="safety_link">دليل الأمان</a>
   </div>
 </footer>
 
-<!-- ================= غرفة الدردشة الحية (شاشة كاملة) ================= -->
+<!-- ================= غرفة الدردشة الحية ================= -->
 <div id="room-view">
   <div class="video-stage" id="video-stage">
     <video id="remote-video" autoplay playsinline></video>
   </div>
 
-  <!-- الشريط العلوي داخل الغرفة -->
   <div class="room-top-bar">
     <div class="room-status-pill">
       <span id="conn-indicator" style="color:var(--accent)">●</span>
-      <span id="conn-text">جاهز للمطابقة</span>
+      <span id="conn-text" data-i18n="status_ready">جاهز للمطابقة</span>
     </div>
     <div style="display:flex; gap:6px;">
-      <button class="pill-btn" id="report-btn" style="display:none; color:#fca5a5;" onclick="reportPeer()">إبلاغ 🚩</button>
-      <button class="pill-btn" onclick="exitRoom()">خروج ✕</button>
+      <button class="pill-btn" id="report-btn" style="display:none; color:#fca5a5;" onclick="reportPeer()" data-i18n="btn_report">إبلاغ 🚩</button>
+      <button class="pill-btn" onclick="exitRoom()" data-i18n="btn_exit">خروج ✕</button>
     </div>
   </div>
 
-  <!-- رسالة المقدمة التلقائية (Your intro) -->
   <div class="intro-bar">
-    <label>رسالتك الترحيبية التلقائية عند الاتصال:</label>
+    <label data-i18n="intro_lbl">رسالتك الترحيبية التلقائية عند الاتصال:</label>
     <input type="text" id="intro-msg-input" value="أهلاً! 👋 كيف حالك؟" />
   </div>
 
-  <!-- الكاميرا الشخصية -->
   <div class="pip-camera" id="pip-box">
     <video id="local-video" autoplay playsinline muted></video>
   </div>
 
-  <!-- قائمة المؤثرات والفلاش (Effects) -->
+  <!-- قائمة المؤثرات والفلاتر وإضاءة سناب شات الاختيارية -->
   <div class="effects-drawer" id="effects-drawer">
-    <div class="eff-row">
-      <span style="font-size:0.8rem; font-weight:800;">🔦 إضاءة الفلاش:</span>
-      <button class="eff-chip" id="flash-toggle-chip" onclick="toggleFlash()">تشغيل / إيقاف الفلاش</button>
+    <!-- إضاءة سناب شات -->
+    <div>
+      <div class="eff-section-title">
+        <span data-i18n="snap_flash_title">🔦 إضاءة سناب شات (اختياري)</span>
+        <button class="eff-chip" id="flash-toggle-chip" onclick="toggleFlash()" data-i18n="flash_off">متوقفة (اضغط للتشغيل)</button>
+      </div>
+      <div id="ring-controls" style="display:none; margin-top:8px;">
+        <div class="flash-color-dots">
+          <button class="f-color-dot active" style="background:#fff6e5" onclick="setFlashColor('#fff6e5', this)" title="أبيض دافئ"></button>
+          <button class="f-color-dot" style="background:#ffffff" onclick="setFlashColor('#ffffff', this)" title="أبيض ناصع"></button>
+          <button class="f-color-dot" style="background:#ffd6e7" onclick="setFlashColor('#ffd6e7', this)" title="وردي ناعم"></button>
+          <button class="f-color-dot" style="background:#fde68a" onclick="setFlashColor('#fde68a', this)" title="ذهبي"></button>
+          <button class="f-color-dot" style="background:#bae6fd" onclick="setFlashColor('#bae6fd', this)" title="سماوي"></button>
+          <input type="color" value="#fff6e5" oninput="setFlashColor(this.value)" style="width:26px; height:26px; border:none; background:none; cursor:pointer;" title="لون مخصص" />
+        </div>
+        <div class="slider-line" style="margin-top:8px;">
+          <span data-i18n="flash_bright">سطوع الإضاءة:</span>
+          <input type="range" min="30" max="100" value="92" oninput="setFlashBrightness(this.value)" />
+        </div>
+      </div>
     </div>
-    <div class="eff-row" id="ring-controls" style="display:none;">
-      <span style="font-size:0.78rem; color:var(--text-muted);">سطوع الإطار:</span>
-      <input type="range" min="35" max="100" value="90" oninput="setFlashBrightness(this.value)" style="width:120px; accent-color:var(--accent);" />
-    </div>
-    <div class="eff-row">
-      <span style="font-size:0.8rem; font-weight:800;">🎨 فلتر الكاميرا:</span>
-      <div style="display:flex; gap:6px;">
-        <button class="eff-chip active" onclick="setLiveFilter('none', this)">طبيعي</button>
-        <button class="eff-chip" onclick="setLiveFilter('sepia(0.3) saturate(1.3)', this)">دافئ</button>
-        <button class="eff-chip" onclick="setLiveFilter('grayscale(1) contrast(1.15)', this)">أبيض وأسود</button>
+
+    <!-- الفلاتر الجاهزة والمخصصة -->
+    <div>
+      <div class="eff-section-title">
+        <span data-i18n="cam_filters_title">🎨 فلاتر الكاميرا المخصصة</span>
+        <button class="eff-chip" onclick="resetCustomFilters()" data-i18n="reset_btn">إعادة ضبط</button>
+      </div>
+      <div class="eff-chips-wrap">
+        <button class="eff-chip filter-preset active" onclick="applyPresetFilter(100, 100, 100, 0, this)" data-i18n="f_natural">طبيعي</button>
+        <button class="eff-chip filter-preset" onclick="applyPresetFilter(106, 105, 130, 22, this)" data-i18n="f_warm">دافئ</button>
+        <button class="eff-chip filter-preset" onclick="applyPresetFilter(112, 104, 118, 8, this)" data-i18n="f_soft">ناعم / تجميل</button>
+        <button class="eff-chip filter-preset" onclick="applyPresetFilter(96, 125, 115, 12, this)" data-i18n="f_cinema">سينمائي</button>
+        <button class="eff-chip filter-preset" onclick="applyPresetFilter(102, 120, 0, 0, this)" data-i18n="f_bw">أبيض وأسود</button>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-line">
+          <span data-i18n="sl_bright">السطوع</span>
+          <input type="range" id="sl-brightness" min="60" max="150" value="100" oninput="updateCustomFilter()" />
+        </div>
+        <div class="slider-line">
+          <span data-i18n="sl_contrast">التباين</span>
+          <input type="range" id="sl-contrast" min="60" max="150" value="100" oninput="updateCustomFilter()" />
+        </div>
+        <div class="slider-line">
+          <span data-i18n="sl_saturate">تشبع الألوان</span>
+          <input type="range" id="sl-saturate" min="0" max="180" value="100" oninput="updateCustomFilter()" />
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- منطقة المحادثة النصية العائمة -->
+  <!-- المحادثة النصية -->
   <div class="chat-overlay-box">
     <div class="messages-scroll" id="messages-list"></div>
     <div class="chat-input-bar">
-      <input type="text" id="chat-input" placeholder="اكتب رسالتك..." onkeypress="if(event.key==='Enter') sendMessage()" disabled />
-      <button id="send-btn" onclick="sendMessage()" disabled>إرسال</button>
+      <input type="text" id="chat-input" placeholder="..." onkeypress="if(event.key==='Enter') sendMessage()" disabled />
+      <button id="send-btn" onclick="sendMessage()" disabled data-i18n="btn_send">إرسال</button>
     </div>
   </div>
 
   <!-- شريط التحكم السفلي -->
   <div class="room-bottom-dock">
     <div class="dock-top-row">
-      <button class="pill-btn" onclick="flipCamera()">🔄 قلب الكاميرا</button>
+      <button class="pill-btn" onclick="flipCamera()">🔄 <span data-i18n="btn_flip">قلب الكاميرا</span></button>
       <button class="effects-btn" onclick="toggleEffects()">
-        <span>⌃</span> المؤثرات والفلاش <span>✨</span>
+        <span>⌃</span> <span data-i18n="btn_effects">المؤثرات والفلاش</span> <span>✨</span>
       </button>
     </div>
     <div class="dock-main-row">
-      <button class="btn-match-main" id="main-action-btn" onclick="startMatching()">التالي / مطابقة جديدة ⏭</button>
+      <button class="btn-match-main" id="main-action-btn" onclick="startMatching()" data-i18n="btn_next">التالي / مطابقة جديدة ⏭</button>
       <button class="round-ctrl" id="btn-cam" onclick="toggleCam()">📹</button>
       <button class="round-ctrl" id="btn-mic" onclick="toggleMic()">🎤</button>
     </div>
@@ -1139,7 +1198,313 @@
 </div>
 
 <script>
+  /* ================= إعدادات الشعار والسيرفر ================= */
+  // لتغيير شعار الموقع: ضع أي إيموجي مثل '🌙' أو '✨' أو ضع رابط صورة شعارك مثل 'https://example.com/logo.png'
+  const SITE_LOGO = '🌙';
+  const SITE_NAME = '.layali';
   const SERVER_URL = 'https://layali-server.onrender.com';
+
+  function applyBranding() {
+    const logoBox = document.getElementById('brand-logo-container');
+    if (SITE_LOGO.startsWith('http') || SITE_LOGO.startsWith('data:')) {
+      logoBox.innerHTML = `<img src="${SITE_LOGO}" alt="Logo" />`;
+    } else {
+      logoBox.textContent = SITE_LOGO;
+    }
+    document.getElementById('brand-name-text').textContent = SITE_NAME;
+  }
+  applyBranding();
+
+  /* ================= نظام الترجمة التلقائية حسب موقع ولغة الزائر ================= */
+  const i18n = {
+    ar: {
+      dir: 'rtl',
+      page_title: 'ليالي .layali — تحدّث مع غرباء، فورا.',
+      nav_explore: 'استكشف ↓', nav_colors: 'الألوان', nav_boost: 'تعزيز',
+      select_lang: 'اختر اللغة (تلقائي حسب موقعك):',
+      theme_title: 'اختر لون الواجهة:', theme_custom: 'لون مخصص حر:',
+      badge_free: 'مجاني / +18', badge_online: 'متصل',
+      hero_title: 'تحدّث مع<br>غرباء، فورا.',
+      hero_sub: 'بدون حساب. بدون تعقيدات. محادثات حقيقية فقط.',
+      btn_video: 'ابدأ دردشة الفيديو', btn_text: 'دردشة نصية',
+      btn_filters: 'اضبط الفلاتر أولاً ←',
+      filter_country_lbl: 'الدولة المفضلة (اختياري)',
+      filter_tags_lbl: 'الاهتمامات (اكتب الاهتمام واضغط Enter)',
+      terms_prefix: 'بالبدء، تؤكد أنك <strong>+18</strong> وتوافق على',
+      terms_link: 'الشروط', terms_and: 'و', privacy_link: 'سياسة الخصوصية', safety_link: 'دليل الأمان',
+      trust_ai: 'مُشرف بالذكاء الاصطناعي', trust_anon: 'مجهول الهوية', trust_flash: 'إضاءة سناب شات اختيارية',
+      welcome_title: 'أهلاً بعودتك. اجعل المكان مكانك.',
+      welcome_sub: 'إعدادات محفوظة • اتصال مباشر مشفّر P2P',
+      tab_video: 'فيديو', tab_text: 'نص', preview_badge: 'لمحة عن ليالي',
+      preview_hi: 'أهلاً بك.', preview_desc: 'تبدأ المحادثة الجميلة بقليل من الفضول.',
+      f_natural: 'طبيعي', f_warm: 'دافئ', f_soft: 'ناعم / تجميل', f_cinema: 'سينمائي', f_bw: 'أبيض وأسود',
+      ice_hint: '⚡ اختر بداية لمحادثتك (اضغط للتغيير)',
+      how_heading: 'كيف يعمل',
+      step1_t: 'اضغط على ابدأ', step1_d: 'ضغطة واحدة تؤكد أنك +18 وتقبل الشروط. تُحفظ موافقتك تلقائياً — بدون حساب ولا تسجيل.',
+      step2_t: 'اسمح بالوصول إلى كاميرتك', step2_d: 'يمكنك تفعيل إضاءة سناب شات الاختيارية، واختيار فلاتر مخصصة للكاميرا، وتحديد الدولة والاهتمامات قبل أو أثناء المطابقة.',
+      step3_t: 'تحدّث، بإشراف ذكي', step3_d: 'تتصل في ثوانٍ عبر اتصال مشفّر مباشر (P2P)، مع إمكانية الإبلاغ بنقرة واحدة والتخطي الفوري.',
+      boost_t: 'عزّز مطابقاتك مع Boost', boost_d: 'احصل على أولوية في قائمة الانتظار ومطابقة أسرع مع أشخاص يشاركونك نفس الاهتمامات والدولة.',
+      boost_btn: 'تعزيز ←', boost_price: '15 دقيقة / مجاناً الآن', boost_sub: 'بدون اشتراك. بدون تجديد تلقائي.',
+      faq_heading: 'الأسئلة الشائعة',
+      faq1_q: 'هل منصة ليالي مجانية؟', faq1_a: 'نعم، دردشة الفيديو والدردشة النصية المباشرة مجانية بالكامل للجميع دون أي اشتراكات إجبارية.',
+      faq2_q: 'هل أحتاج إلى إنشاء حساب؟', faq2_a: 'لا، لا نطلب بريدك الإلكتروني أو رقم هاتفك أو أي تسجيل دخول. اضغط على ابدأ وادخل فوراً.',
+      faq3_q: 'كيف تعمل إضاءة سناب شات والفلاتر المخصصة؟', faq3_a: 'أثناء المكالمة اضغط على زر (المؤثرات والفلاش) لتفعيل إضاءة الشاشة المحيطية باللون والسطوع الذي تفضله، وتطبيق فلاتر مخصصة للكاميرا.',
+      status_ready: 'جاهز للمطابقة', btn_report: 'إبلاغ 🚩', btn_exit: 'خروج ✕',
+      intro_lbl: 'رسالتك الترحيبية التلقائية عند الاتصال:',
+      snap_flash_title: '🔦 إضاءة سناب شات (اختياري)', flash_off: 'متوقفة (اضغط للتشغيل)', flash_on: 'مفعّلة ✨',
+      flash_bright: 'سطوع الإضاءة:', cam_filters_title: '🎨 فلاتر الكاميرا المخصصة', reset_btn: 'إعادة ضبط',
+      sl_bright: 'السطوع', sl_contrast: 'التباين', sl_saturate: 'تشبع الألوان',
+      btn_send: 'إرسال', btn_flip: 'قلب الكاميرا', btn_effects: 'المؤثرات والفلاش', btn_next: 'التالي / مطابقة جديدة ⏭',
+      default_intro: 'أهلاً! 👋 كيف حالك؟',
+      icebreakers: [
+        'ما الأغنية التي تحسّن مزاجك فوراً؟',
+        'لو استطعت السفر إلى أي مدينة الليلة، أين ستذهب؟',
+        'ما أفضل فيلم أو مسلسل شاهدته مؤخراً؟',
+        'هل تفضّل السهر أم الاستيقاظ باكراً؟',
+        'ما الموهبة الغريبة التي تتقنها؟'
+      ]
+    },
+    en: {
+      dir: 'ltr',
+      page_title: '.layali — Talk to strangers, instantly.',
+      nav_explore: 'Explore ↓', nav_colors: 'Colors', nav_boost: 'Boost',
+      select_lang: 'Language (Auto-detected):',
+      theme_title: 'Choose theme color:', theme_custom: 'Custom color:',
+      badge_free: 'Free / +18', badge_online: 'online',
+      hero_title: 'Talk to<br>strangers, now.',
+      hero_sub: 'No account. No hassle. Just real conversations.',
+      btn_video: 'Start Video Chat', btn_text: 'Text Chat',
+      btn_filters: 'Set filters first →',
+      filter_country_lbl: 'Preferred Country (Optional)',
+      filter_tags_lbl: 'Interests (Type and press Enter)',
+      terms_prefix: 'By starting, you confirm you are <strong>+18</strong> and agree to our',
+      terms_link: 'Terms', terms_and: 'and', privacy_link: 'Privacy Policy', safety_link: 'Safety Guide',
+      trust_ai: 'AI Moderated', trust_anon: 'Anonymous', trust_flash: 'Optional Snapchat Ring Light',
+      welcome_title: 'Welcome back. Make it yours.',
+      welcome_sub: 'Saved settings • Encrypted P2P connection',
+      tab_video: 'Video', tab_text: 'Text', preview_badge: 'Inside .layali',
+      preview_hi: 'Welcome.', preview_desc: 'Great conversations start with a little curiosity.',
+      f_natural: 'Natural', f_warm: 'Warm', f_soft: 'Soft Glow', f_cinema: 'Cinema', f_bw: 'B&W',
+      ice_hint: '⚡ Pick an icebreaker (Tap to cycle)',
+      how_heading: 'How it works',
+      step1_t: 'Tap Start', step1_d: 'One tap confirms you are +18 and accepts terms. No signup required.',
+      step2_t: 'Enable Camera & Effects', step2_d: 'Turn on optional Snapchat-style ring light, customize live camera filters, and filter by country or interests.',
+      step3_t: 'Chat Safely', step3_d: 'Connect in seconds via encrypted P2P with instant skip and one-tap reporting.',
+      boost_t: 'Supercharge matches with Boost', boost_d: 'Get queue priority and faster matches with people sharing your interests and country.',
+      boost_btn: 'Boost →', boost_price: '15 mins / Free right now', boost_sub: 'No subscription. No auto-renewal.',
+      faq_heading: 'FAQ',
+      faq1_q: 'Is .layali free?', faq1_a: 'Yes, live video and text chat are 100% free with no mandatory subscriptions.',
+      faq2_q: 'Do I need an account?', faq2_a: 'No email, phone number, or signup needed. Just tap start and jump in.',
+      faq3_q: 'How do Snapchat light & custom filters work?', faq3_a: 'During a call, tap (Effects & Flash) to toggle the screen ring light in your favorite color and tune custom camera filters.',
+      status_ready: 'Ready to match', btn_report: 'Report 🚩', btn_exit: 'Exit ✕',
+      intro_lbl: 'Auto intro message on connect:',
+      snap_flash_title: '🔦 Snapchat Ring Light (Optional)', flash_off: 'Off (Tap to turn on)', flash_on: 'Active ✨',
+      flash_bright: 'Light Brightness:', cam_filters_title: '🎨 Custom Camera Filters', reset_btn: 'Reset',
+      sl_bright: 'Brightness', sl_contrast: 'Contrast', sl_saturate: 'Saturation',
+      btn_send: 'Send', btn_flip: 'Flip Camera', btn_effects: 'Effects & Flash', btn_next: 'Next / New Match ⏭',
+      default_intro: 'Hey! 👋 How are you doing?',
+      icebreakers: [
+        'What song instantly puts you in a good mood?',
+        'If you could fly anywhere tonight, where would you go?',
+        'What is the best movie or show you watched recently?',
+        'Are you a night owl or an early bird?',
+        'What is a random talent you have?'
+      ]
+    },
+    fr: {
+      dir: 'ltr',
+      page_title: '.layali — Parlez à des inconnus, instantanément.',
+      nav_explore: 'Explorer ↓', nav_colors: 'Couleurs', nav_boost: 'Boost',
+      select_lang: 'Langue (Auto-détectée) :',
+      theme_title: 'Couleur du thème :', theme_custom: 'Couleur personnalisée :',
+      badge_free: 'Gratuit / +18', badge_online: 'en ligne',
+      hero_title: 'Parlez à des<br>inconnus, vite.',
+      hero_sub: 'Sans compte. Sans inscription. De vraies discussions.',
+      btn_video: 'Démarrer Vidéo', btn_text: 'Chat Texte',
+      btn_filters: 'Régler les filtres →',
+      filter_country_lbl: 'Pays préféré (Optionnel)',
+      filter_tags_lbl: 'Intérêts (Tapez et appuyez sur Entrée)',
+      terms_prefix: 'En commençant, vous confirmez avoir <strong>+18 ans</strong> et acceptez nos',
+      terms_link: 'Conditions', terms_and: 'et', privacy_link: 'Confidentialité', safety_link: 'Sécurité',
+      trust_ai: 'Modéré par IA', trust_anon: 'Anonyme', trust_flash: 'Flash Snapchat optionnel',
+      welcome_title: 'Bon retour. Faites comme chez vous.',
+      welcome_sub: 'Paramètres sauvegardés • Connexion P2P chiffrée',
+      tab_video: 'Vidéo', tab_text: 'Texte', preview_badge: 'Aperçu .layali',
+      preview_hi: 'Bienvenue.', preview_desc: 'Les belles conversations commencent par la curiosité.',
+      f_natural: 'Naturel', f_warm: 'Chaud', f_soft: 'Doux', f_cinema: 'Cinéma', f_bw: 'N&B',
+      ice_hint: '⚡ Choisissez une phrase d’accroche (Appuyez)',
+      how_heading: 'Comment ça marche',
+      step1_t: 'Appuyez sur Démarrer', step1_d: 'Un clic confirme votre âge (+18). Aucun compte requis.',
+      step2_t: 'Activez la caméra et les filtres', step2_d: 'Activez l’anneau lumineux façon Snapchat et personnalisez vos filtres caméra en direct.',
+      step3_t: 'Discutez en sécurité', step3_d: 'Connexion P2P instantanée avec signalement en un clic.',
+      boost_t: 'Accélérez vos rencontres avec Boost', boost_d: 'Obtenez la priorité dans la file d’attente.',
+      boost_btn: 'Booster →', boost_price: '15 min / Gratuit maintenant', boost_sub: 'Sans abonnement.',
+      faq_heading: 'FAQ',
+      faq1_q: 'Est-ce gratuit ?', faq1_a: 'Oui, la vidéo et le texte sont 100% gratuits.',
+      faq2_q: 'Faut-il créer un compte ?', faq2_a: 'Non, aucune inscription n’est demandée.',
+      faq3_q: 'Comment fonctionne le flash Snapchat ?', faq3_a: 'Appuyez sur (Effets & Flash) pendant l’appel pour activer l’éclairage d’écran optionnel.',
+      status_ready: 'Prêt', btn_report: 'Signaler 🚩', btn_exit: 'Quitter ✕',
+      intro_lbl: 'Message d’accueil automatique :',
+      snap_flash_title: '🔦 Flash Snapchat (Optionnel)', flash_off: 'Désactivé (Activer)', flash_on: 'Activé ✨',
+      flash_bright: 'Luminosité :', cam_filters_title: '🎨 Filtres caméra personnalisés', reset_btn: 'Réinitialiser',
+      sl_bright: 'Luminosité', sl_contrast: 'Contraste', sl_saturate: 'Saturation',
+      btn_send: 'Envoyer', btn_flip: 'Caméra', btn_effects: 'Effets & Flash', btn_next: 'Suivant ⏭',
+      default_intro: 'Salut ! 👋 Comment ça va ?',
+      icebreakers: [
+        'Quelle chanson te met de bonne humeur instantanément ?',
+        'Si tu pouvais voyager ce soir, où irais-tu ?',
+        'Quel est le meilleur film que tu as vu récemment ?',
+        'Tu es plutôt couche-tard ou lève-tôt ?',
+        'Quel est ton talent caché ?'
+      ]
+    },
+    tr: {
+      dir: 'ltr',
+      page_title: '.layali — Yabancılarla anında konuş.',
+      nav_explore: 'Keşfet ↓', nav_colors: 'Renkler', nav_boost: 'Boost',
+      select_lang: 'Dil (Konuma göre otomatik):',
+      theme_title: 'Tema rengi seç:', theme_custom: 'Özel renk:',
+      badge_free: 'Ücretsiz / +18', badge_online: 'çevrimiçi',
+      hero_title: 'Yabancılarla<br>anında konuş.',
+      hero_sub: 'Hesap yok. Kayıt yok. Sadece gerçek sohbetler.',
+      btn_video: 'Görüntülü Sohbet', btn_text: 'Yazılı Sohbet',
+      btn_filters: 'Filtreleri ayarla →',
+      filter_country_lbl: 'Tercih Edilen Ülke (İsteğe bağlı)',
+      filter_tags_lbl: 'İlgi Alanları (Yazıp Enter’a basın)',
+      terms_prefix: 'Başlayarak <strong>+18</strong> olduğunuzu onaylar ve şunları kabul edersiniz:',
+      terms_link: 'Şartlar', terms_and: 've', privacy_link: 'Gizlilik Politikası', safety_link: 'Güvenlik',
+      trust_ai: 'Yapay Zeka Denetimli', trust_anon: 'Anonim', trust_flash: 'İsteğe Bağlı Snapchat Işığı',
+      welcome_title: 'Tekrar hoş geldin.',
+      welcome_sub: 'Kayıtlı ayarlar • Şifreli P2P bağlantı',
+      tab_video: 'Video', tab_text: 'Metin', preview_badge: '.layali Önizleme',
+      preview_hi: 'Hoş geldin.', preview_desc: 'Güzel sohbetler küçük bir merakla başlar.',
+      f_natural: 'Doğal', f_warm: 'Sıcak', f_soft: 'Yumuşak', f_cinema: 'Sinema', f_bw: 'Siyah & Beyaz',
+      ice_hint: '⚡ Sohbet başlatıcı seç (Değiştirmek için dokun)',
+      how_heading: 'Nasıl çalışır',
+      step1_t: 'Başlat’a dokun', step1_d: 'Tek dokunuşla +18 olduğunuzu onaylayın. Kayıt gerekmez.',
+      step2_t: 'Kamera ve Efektler', step2_d: 'İsteğe bağlı Snapchat ekran ışığını açın ve özel kamera filtrelerini ayarlayın.',
+      step3_t: 'Güvenle sohbet et', step3_d: 'Şifreli P2P bağlantısı ile saniyeler içinde bağlanın.',
+      boost_t: 'Boost ile eşleşmeleri hızlandır', boost_d: 'Sırada öncelik kazanın.',
+      boost_btn: 'Boost →', boost_price: '15 dk / Şimdi Ücretsiz', boost_sub: 'Abonelik yok.',
+      faq_heading: 'SSS',
+      faq1_q: '.layali ücretsiz mi?', faq1_a: 'Evet, görüntülü ve yazılı sohbet tamamen ücretsizdir.',
+      faq2_q: 'Hesap açmam gerekiyor mu?', faq2_a: 'Hayır, e-posta veya telefon gerekmez.',
+      faq3_q: 'Snapchat ışığı nasıl çalışır?', faq3_a: 'Görüşme sırasında (Efektler ve Flaş) düğmesine dokunarak ekran ışığını açabilirsiniz.',
+      status_ready: 'Eşleşmeye hazır', btn_report: 'Bildir 🚩', btn_exit: 'Çıkış ✕',
+      intro_lbl: 'Otomatik karşılama mesajı:',
+      snap_flash_title: '🔦 Snapchat Ekran Işığı (İsteğe bağlı)', flash_off: 'Kapalı (Açmak için dokun)', flash_on: 'Açık ✨',
+      flash_bright: 'Işık Parlaklığı:', cam_filters_title: '🎨 Özel Kamera Filtreleri', reset_btn: 'Sıfırla',
+      sl_bright: 'Parlaklık', sl_contrast: 'Kontrast', sl_saturate: 'Doygunluk',
+      btn_send: 'Gönder', btn_flip: 'Kamerayı Çevir', btn_effects: 'Efektler & Flaş', btn_next: 'Sonraki ⏭',
+      default_intro: 'Selam! 👋 Nasılsın?',
+      icebreakers: [
+        'Modunu anında yükselten şarkı hangisi?',
+        'Bu gece istediğin yere uçabilsen nereye giderdin?',
+        'Son zamanlarda izlediğin en iyi film hangisi?',
+        'Gece kuşu musun yoksa erken kalkan mı?',
+        'İlginç bir yeteneğin var mı?'
+      ]
+    },
+    es: {
+      dir: 'ltr',
+      page_title: '.layali — Habla con extraños al instante.',
+      nav_explore: 'Explorar ↓', nav_colors: 'Colores', nav_boost: 'Boost',
+      select_lang: 'Idioma (Automático según tu ubicación):',
+      theme_title: 'Color del tema:', theme_custom: 'Color personalizado:',
+      badge_free: 'Gratis / +18', badge_online: 'en línea',
+      hero_title: 'Habla con<br>extraños, ya.',
+      hero_sub: 'Sin cuenta. Sin registro. Solo conversaciones reales.',
+      btn_video: 'Iniciar Videochat', btn_text: 'Chat de Texto',
+      btn_filters: 'Configurar filtros →',
+      filter_country_lbl: 'País preferido (Opcional)',
+      filter_tags_lbl: 'Intereses (Escribe y pulsa Enter)',
+      terms_prefix: 'Al empezar, confirmas tener <strong>+18 años</strong> y aceptas los',
+      terms_link: 'Términos', terms_and: 'y la', privacy_link: 'Privacidad', safety_link: 'Seguridad',
+      trust_ai: 'Moderado por IA', trust_anon: 'Anónimo', trust_flash: 'Luz Snapchat opcional',
+      welcome_title: 'Bienvenido de nuevo.',
+      welcome_sub: 'Ajustes guardados • Conexión P2P cifrada',
+      tab_video: 'Video', tab_text: 'Texto', preview_badge: 'Vista previa',
+      preview_hi: 'Bienvenido.', preview_desc: 'Las buenas charlas empiezan con curiosidad.',
+      f_natural: 'Natural', f_warm: 'Cálido', f_soft: 'Suave', f_cinema: 'Cine', f_bw: 'B&N',
+      ice_hint: '⚡ Elige un tema (Toca para cambiar)',
+      how_heading: 'Cómo funciona',
+      step1_t: 'Pulsa Iniciar', step1_d: 'Un toque confirma que tienes +18. Sin registro.',
+      step2_t: 'Activa cámara y filtros', step2_d: 'Activa el aro de luz estilo Snapchat opcional y ajusta tus filtros personalizados.',
+      step3_t: 'Chatea seguro', step3_d: 'Conexión P2P en segundos con reporte rápido.',
+      boost_t: 'Acelera tus conexiones con Boost', boost_d: 'Obtén prioridad en la fila.',
+      boost_btn: 'Boost →', boost_price: '15 min / Gratis ahora', boost_sub: 'Sin suscripción.',
+      faq_heading: 'Preguntas frecuentes',
+      faq1_q: '¿Es gratis?', faq1_a: 'Sí, el chat de video y texto es 100% gratis.',
+      faq2_q: '¿Necesito cuenta?', faq2_a: 'No se requiere correo ni registro.',
+      faq3_q: '¿Cómo funciona la luz Snapchat?', faq3_a: 'Pulsa (Efectos y Flash) durante la llamada para activar la luz de pantalla opcional.',
+      status_ready: 'Listo', btn_report: 'Reportar 🚩', btn_exit: 'Salir ✕',
+      intro_lbl: 'Mensaje de bienvenida automático:',
+      snap_flash_title: '🔦 Luz Snapchat (Opcional)', flash_off: 'Apagada (Toca para activar)', flash_on: 'Activa ✨',
+      flash_bright: 'Brillo de luz:', cam_filters_title: '🎨 Filtros personalizados', reset_btn: 'Restablecer',
+      sl_bright: 'Brillo', sl_contrast: 'Contraste', sl_saturate: 'Saturación',
+      btn_send: 'Enviar', btn_flip: 'Girar cámara', btn_effects: 'Efectos y Flash', btn_next: 'Siguiente ⏭',
+      default_intro: '¡Hola! 👋 ¿Cómo estás?',
+      icebreakers: [
+        '¿Qué canción te mejora el ánimo al instante?',
+        'Si pudieras viajar a cualquier ciudad esta noche, ¿a dónde irías?',
+        '¿Cuál es la mejor película que viste últimamente?',
+        '¿Eres noctámbulo o madrugador?',
+        '¿Qué talento curioso tienes?'
+      ]
+    }
+  };
+
+  let currentLang = 'ar';
+  let iceIdx = 0;
+
+  function detectVisitorLanguage() {
+    const saved = localStorage.getItem('layali_lang');
+    if (saved && i18n[saved]) return saved;
+
+    const browserLangs = navigator.languages || [navigator.language || 'ar'];
+    for (const l of browserLangs) {
+      const code = l.toLowerCase().split('-')[0];
+      if (i18n[code]) return code;
+    }
+    return 'en';
+  }
+
+  function setLanguage(lang) {
+    if (!i18n[lang]) lang = 'en';
+    currentLang = lang;
+    localStorage.setItem('layali_lang', lang);
+    const dict = i18n[lang];
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dict.dir;
+    document.title = dict.page_title;
+    document.getElementById('current-lang-code').textContent = lang.toUpperCase();
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll('.lang-opt').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    document.getElementById('intro-msg-input').value = dict.default_intro;
+    iceIdx = 0;
+    document.getElementById('icebreaker-idx').innerText = `01 / 0${dict.icebreakers.length}`;
+    document.getElementById('icebreaker-text').innerText = dict.icebreakers[0];
+    document.getElementById('lang-menu').classList.remove('open');
+  }
+
+  function nextIcebreaker() {
+    const list = i18n[currentLang].icebreakers;
+    iceIdx = (iceIdx + 1) % list.length;
+    document.getElementById('icebreaker-idx').innerText = `0${iceIdx + 1} / 0${list.length}`;
+    document.getElementById('icebreaker-text').innerText = list[iceIdx];
+    document.getElementById('intro-msg-input').value = list[iceIdx];
+  }
+
+  /* ================= الاتصال والمنطق الرئيسي ================= */
   const socket = io(SERVER_URL);
 
   let chatMode = 'video';
@@ -1160,10 +1525,13 @@
     ]
   };
 
-  /* تغيير الألوان والثيم */
-  function toggleThemeMenu() {
-    document.getElementById('theme-menu').classList.toggle('open');
+  function toggleMenu(id) {
+    ['lang-menu', 'theme-menu'].forEach(m => {
+      if (m !== id) document.getElementById(m).classList.remove('open');
+    });
+    document.getElementById(id).classList.toggle('open');
   }
+
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.removeProperty('--accent');
@@ -1175,26 +1543,11 @@
     document.documentElement.style.setProperty('--accent-dim', hex + '22');
     document.documentElement.style.setProperty('--accent-border', hex + '44');
   }
+
   const savedTheme = localStorage.getItem('layali_theme');
   if (savedTheme) setTheme(savedTheme);
+  setLanguage(detectVisitorLanguage());
 
-  /* أسئلة بداية المحادثة التفاعلية */
-  const icebreakers = [
-    'ما الأغنية التي تحسّن مزاجك فوراً؟',
-    'لو استطعت السفر إلى أي مدينة الليلة، أين ستذهب؟',
-    'ما أفضل فيلم أو مسلسل شاهدته مؤخراً؟',
-    'هل تفضّل السهر أم الاستيقاظ باكراً؟',
-    'ما الموهبة الغريبة التي تتقنها؟'
-  ];
-  let iceIdx = 0;
-  function nextIcebreaker() {
-    iceIdx = (iceIdx + 1) % icebreakers.length;
-    document.getElementById('icebreaker-idx').innerText = `0${iceIdx + 1} / 0${icebreakers.length}`;
-    document.getElementById('icebreaker-text').innerText = icebreakers[iceIdx];
-    document.getElementById('intro-msg-input').value = icebreakers[iceIdx];
-  }
-
-  /* المعاينة التفاعلية والفلاتر */
   function setPreviewMode(btn, m) {
     document.querySelectorAll('.p-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -1217,7 +1570,6 @@
     btn.parentElement.classList.toggle('open');
   }
 
-  /* إدارة الاهتمامات */
   function handleTagKey(e) {
     if (e.key === 'Enter' || e.key === ',' || e.key === '،') {
       e.preventDefault();
@@ -1243,12 +1595,10 @@
     ).join('');
   }
 
-  /* عداد المتصلين */
   socket.on('online', count => {
     document.getElementById('online-count').innerText = count;
   });
 
-  /* تشغيل الكاميرا والغرفة */
   async function initCamera() {
     if (localStream) localStream.getTracks().forEach(t => t.stop());
     localStream = await navigator.mediaDevices.getUserMedia({
@@ -1261,6 +1611,7 @@
     const vid = document.getElementById('local-video');
     vid.srcObject = localStream;
     vid.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'none';
+    updateCustomFilter();
   }
 
   async function launchChat(selectedMode) {
@@ -1276,7 +1627,6 @@
         stage.style.display = 'flex';
         pip.style.display = 'block';
       } catch (err) {
-        alert('تعذر فتح الكاميرا، سيتم الدخول بوضع الدردشة النصية.');
         chatMode = 'text';
         stage.style.display = 'none';
         pip.style.display = 'none';
@@ -1293,18 +1643,18 @@
   function startMatching() {
     cleanupRTC();
     const country = document.getElementById('country-input').value.trim();
-    document.getElementById('conn-text').innerText = 'جاري البحث عن شريك...';
+    document.getElementById('conn-text').innerText = currentLang === 'ar' ? 'جاري البحث...' : 'Matching...';
     document.getElementById('report-btn').style.display = 'none';
-    document.getElementById('messages-list').innerHTML = `<div class="msg-pill sys">🔍 جاري البحث عن متصل يطابق تفضيلاتك...</div>`;
+    document.getElementById('messages-list').innerHTML = `<div class="msg-pill sys">🔍 ...</div>`;
     socket.emit('join-queue', { mode: chatMode, country, interests });
   }
 
   socket.on('matched', async ({ peerId: remoteId, partner }) => {
     peerId = remoteId;
-    document.getElementById('conn-text').innerText = 'متصل الآن' + (partner.country ? ` • ${partner.country}` : '');
+    document.getElementById('conn-text').innerText = (currentLang === 'ar' ? 'متصل الآن' : 'Connected') + (partner.country ? ` • ${partner.country}` : '');
     document.getElementById('report-btn').style.display = 'inline-flex';
-    const shared = partner.interests?.length ? ` (${partner.interests.join('، ')})` : '';
-    document.getElementById('messages-list').innerHTML = `<div class="msg-pill sys">✨ تم الاتصال بنجاح${shared}</div>`;
+    const shared = partner.interests?.length ? ` (${partner.interests.join(', ')})` : '';
+    document.getElementById('messages-list').innerHTML = `<div class="msg-pill sys">✨ ${shared}</div>`;
 
     const isInitiator = socket.id > peerId;
     await setupPeer(isInitiator);
@@ -1366,8 +1716,8 @@
   });
 
   socket.on('partner-left', () => {
-    appendMsg('👋 غادر الشريك المحادثة. اضغط على التالي للمتابعة.', 'sys');
-    document.getElementById('conn-text').innerText = 'انتهت المحادثة';
+    appendMsg('👋 Partner left.', 'sys');
+    document.getElementById('conn-text').innerText = 'Ended';
     cleanupRTC();
   });
 
@@ -1411,46 +1761,69 @@
 
   function reportPeer() {
     if (!peerId) return;
-    const reason = prompt('سبب الإبلاغ:');
+    const reason = prompt('Reason / السبب:');
     if (reason) {
       socket.emit('report', { reportedId: peerId, reason });
-      alert('تم إرسال البلاغ بنجاح.');
       startMatching();
     }
   }
 
-  /* المؤثرات والفلاش والكاميرا */
+  /* ================= إضاءة سناب شات الاختيارية والفلاتر المخصصة ================= */
+  let currentSepia = 0;
+
   function toggleEffects() {
     document.getElementById('effects-drawer').classList.toggle('open');
   }
 
-  function setLiveFilter(filterVal, btn) {
-    document.querySelectorAll('.eff-chip').forEach(c => {
-      if (c.onclick && c.onclick.toString().includes('setLiveFilter')) c.classList.remove('active');
-    });
-    btn.classList.add('active');
-    document.getElementById('local-video').style.filter = filterVal;
+  function applyPresetFilter(b, c, s, sep, btn) {
+    document.querySelectorAll('.filter-preset').forEach(el => el.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('sl-brightness').value = b;
+    document.getElementById('sl-contrast').value = c;
+    document.getElementById('sl-saturate').value = s;
+    currentSepia = sep;
+    updateCustomFilter();
+  }
+
+  function updateCustomFilter() {
+    const b = document.getElementById('sl-brightness').value;
+    const c = document.getElementById('sl-contrast').value;
+    const s = document.getElementById('sl-saturate').value;
+    document.getElementById('local-video').style.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${currentSepia}%)`;
+  }
+
+  function resetCustomFilters() {
+    const firstBtn = document.querySelector('.filter-preset');
+    applyPresetFilter(100, 100, 100, 0, firstBtn);
   }
 
   async function toggleFlash() {
     flashActive = !flashActive;
-    document.getElementById('flash-toggle-chip').classList.toggle('active', flashActive);
+    const chip = document.getElementById('flash-toggle-chip');
+    chip.classList.toggle('active', flashActive);
+    chip.innerText = flashActive ? i18n[currentLang].flash_on : i18n[currentLang].flash_off;
 
-    if (localStream) {
+    if (localStream && facingMode === 'environment') {
       const track = localStream.getVideoTracks()[0];
       const caps = track.getCapabilities ? track.getCapabilities() : {};
       if (caps.torch) {
         try {
           await track.applyConstraints({ advanced: [{ torch: flashActive }] });
-          document.body.classList.remove('screen-flash');
-          document.getElementById('ring-controls').style.display = 'none';
           return;
         } catch (e) {}
       }
     }
 
     document.body.classList.toggle('screen-flash', flashActive);
-    document.getElementById('ring-controls').style.display = flashActive ? 'flex' : 'none';
+    document.getElementById('ring-controls').style.display = flashActive ? 'block' : 'none';
+  }
+
+  function setFlashColor(color, dotBtn) {
+    document.documentElement.style.setProperty('--flash-color', color);
+    if (dotBtn) {
+      document.querySelectorAll('.f-color-dot').forEach(d => d.classList.remove('active'));
+      dotBtn.classList.add('active');
+    }
   }
 
   function setFlashBrightness(val) {
@@ -1459,7 +1832,9 @@
 
   function disableFlash() {
     flashActive = false;
-    document.getElementById('flash-toggle-chip').classList.remove('active');
+    const chip = document.getElementById('flash-toggle-chip');
+    chip.classList.remove('active');
+    chip.innerText = i18n[currentLang].flash_off;
     document.getElementById('ring-controls').style.display = 'none';
     document.body.classList.remove('screen-flash');
   }
@@ -1493,7 +1868,6 @@
         if (sender) await sender.replaceTrack(track);
       }
     } catch (e) {
-      alert('الكاميرا الخلفية غير متاحة.');
       facingMode = 'user';
     }
   }
@@ -1501,16 +1875,16 @@
   /* النوافذ القانونية */
   const legalData = {
     privacy: {
-      title: 'سياسة الخصوصية',
-      body: '<h4>1. خصوصية كاملة بدون حساب</h4><p>لا نطلب أي بيانات شخصية أو تسجيل دخول. جميع المكالمات تتم عبر تشفير مباشر P2P ولا يتم تسجيل أو تخزين الفيديو أو الصوت.</p>'
+      title: 'Privacy Policy / سياسة الخصوصية',
+      body: '<h4>No Account & P2P Encryption</h4><p>All video and audio calls run directly peer-to-peer (WebRTC) without recording or storing streams on our servers.</p>'
     },
     terms: {
-      title: 'شروط الاستخدام (+18)',
-      body: '<h4>1. السن القانوني</h4><p>الخدمة مخصصة للبالغين 18 عاماً فأكثر فقط. يُمنع أي محتوى مخالف أو مسيء ويعرض صاحبه للحظر الفوري.</p>'
+      title: 'Terms of Use (+18) / شروط الاستخدام',
+      body: '<h4>Adults Only (+18)</h4><p>You must be 18 or older to use this service. Abusive or illegal content results in an immediate ban.</p>'
     },
     safety: {
-      title: 'دليل الأمان',
-      body: '<h4>إرشادات السلامة</h4><p>لا تشارك معلوماتك الشخصية أو المالية مع غرباء، واستخدم زر الإبلاغ الفوري عند مواجهة أي مخالفة.</p>'
+      title: 'Safety Guide / دليل الأمان',
+      body: '<h4>Stay Safe</h4><p>Never share personal or financial details with strangers. Use the Report button immediately if someone violates rules.</p>'
     }
   };
   function openLegal(type) {
