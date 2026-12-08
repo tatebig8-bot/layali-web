@@ -104,7 +104,7 @@
       100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
     }
 
-    /* إضاءة سناب شات المحيطية الاختيارية (Snapchat Ring Light) */
+    /* إضاءة سناب شات المحيطية الاختيارية */
     #ring-light-overlay {
       display: none;
       position: fixed;
@@ -157,11 +157,7 @@
     }
     .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-left { display: flex; align-items: center; gap: 8px; }
     .pill-btn {
       display: inline-flex;
       align-items: center;
@@ -191,7 +187,7 @@
     }
     .explore-link:hover { color: var(--accent); }
 
-    /* القوائم المنبثقة (الألوان + اللغات) */
+    /* القوائم المنبثقة */
     .popover-menu {
       display: none;
       position: fixed;
@@ -239,10 +235,7 @@
     }
 
     /* الهيرو */
-    .hero-section {
-      padding: 18px 0 28px;
-      text-align: start;
-    }
+    .hero-section { padding: 18px 0 28px; text-align: start; }
 
     .badge-18 {
       display: inline-flex;
@@ -315,11 +308,7 @@
     }
     .btn-secondary-dark:hover { border-color: var(--accent); background: var(--bg-card-hover); }
 
-    .filter-toggle-row {
-      display: flex;
-      justify-content: flex-start;
-      margin-bottom: 14px;
-    }
+    .filter-toggle-row { display: flex; justify-content: flex-start; margin-bottom: 14px; }
     .filter-link {
       background: none;
       border: none;
@@ -334,6 +323,7 @@
     }
     .filter-link:hover { color: var(--accent); }
 
+    /* درج المطابقة حسب الطلب */
     .filters-drawer {
       display: none;
       background: var(--bg-card);
@@ -346,14 +336,36 @@
     .filters-drawer.open { display: block; }
     @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 
+    .filter-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
     .filter-field { margin-bottom: 12px; }
     .filter-field label { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px; }
-    .dark-input {
+    .dark-input, .dark-select {
       width: 100%; padding: 11px 14px; border-radius: 12px;
       background: var(--bg-base); border: 1px solid var(--border);
       color: var(--text-main); font-size: 0.88rem; outline: none;
     }
-    .dark-input:focus { border-color: var(--accent); }
+    .dark-input:focus, .dark-select:focus { border-color: var(--accent); }
+
+    .seg-row { display: flex; gap: 6px; }
+    .seg-btn {
+      flex: 1; padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-base); color: var(--text-muted); font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; text-align: center; transition: 0.2s;
+    }
+    .seg-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+    .consent-toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-base); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 12px; margin-top: 10px;
+      font-size: 0.82rem; font-weight: 700;
+    }
+    .consent-toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
 
     .tags-box {
       display: flex; flex-wrap: wrap; gap: 6px; padding: 7px 10px;
@@ -371,12 +383,7 @@
       outline: none; flex: 1; min-width: 110px; font-size: 0.85rem;
     }
 
-    .terms-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 10px;
-    }
+    .terms-note { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
     .terms-note a { color: var(--text-main); text-decoration: underline; cursor: pointer; font-weight: 700; }
 
     .trust-strip {
@@ -423,28 +430,11 @@
       padding: 16px;
       position: relative;
     }
-    .preview-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .preview-tabs {
-      display: inline-flex;
-      background: var(--bg-base);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
+    .preview-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .preview-tabs { display: inline-flex; background: var(--bg-base); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
     .p-tab {
-      padding: 6px 14px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 6px 14px; border-radius: 9px; border: none; background: transparent;
+      color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .p-tab.active { background: var(--accent); color: var(--accent-text); }
 
@@ -467,25 +457,12 @@
     .preview-caption h3 { font-size: 1.65rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
     .preview-caption p { font-size: 0.86rem; color: rgba(255,255,255,0.75); }
 
-    .filter-pills-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .filter-pills-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .filter-pill {
-      padding: 7px 14px;
-      border-radius: 99px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(8, 13, 10, 0.72);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
+      padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(8, 13, 10, 0.72); backdrop-filter: blur(8px);
+      color: #fff; font-size: 0.8rem; font-weight: 700;
+      display: flex; align-items: center; gap: 6px; cursor: pointer;
     }
     .filter-pill.active { background: #fff; color: #080d0a; border-color: #fff; }
     .filter-pill .f-dot { width: 10px; height: 10px; border-radius: 50%; }
@@ -504,32 +481,18 @@
     }
     .icebreaker-card:hover { transform: translateY(-2px); }
     .icebreaker-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #5c6660;
-      margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; font-weight: 800; color: #5c6660; margin-bottom: 8px;
     }
     .icebreaker-q { font-size: 1.15rem; font-weight: 900; }
 
     /* قسم كيف يعمل */
     .section-block { margin-top: 52px; }
     .section-heading { font-size: 2rem; font-weight: 900; margin-bottom: 20px; color: var(--text-main); }
-
-    .step-item {
-      border-top: 1px solid var(--border);
-      padding: 22px 0;
-    }
+    .step-item { border-top: 1px solid var(--border); padding: 22px 0; }
     .step-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.9rem;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; color: var(--accent); font-weight: 800; font-size: 0.9rem;
     }
     .step-item h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 8px; }
     .step-item p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
@@ -561,28 +524,15 @@
     /* الأسئلة الشائعة */
     .faq-item { border-bottom: 1px solid var(--border); }
     .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      color: var(--text-main);
-      padding: 18px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: start;
+      width: 100%; background: none; border: none; color: var(--text-main);
+      padding: 18px 0; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.96rem; font-weight: 700; cursor: pointer; text-align: start;
     }
     .faq-q .plus { color: var(--accent); font-size: 1.3rem; transition: transform 0.25s; }
     .faq-item.open .faq-q .plus { transform: rotate(45deg); }
     .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.7;
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+      font-size: 0.88rem; color: var(--text-muted); line-height: 1.7;
     }
     .faq-item.open .faq-a { max-height: 220px; padding-bottom: 16px; }
 
@@ -595,7 +545,7 @@
       z-index: 60;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px;
+      padding: 16px;
     }
 
     .room-top-bar {
@@ -607,36 +557,109 @@
       position: relative;
     }
     .room-status-pill {
-      background: rgba(8, 13, 10, 0.85);
+      background: rgba(8, 13, 10, 0.88);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       padding: 7px 14px;
       border-radius: 99px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
+    /* عداد التوقيت المشترك للطرفين */
+    .timer-badge {
+      display: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .timer-badge.active { display: inline-flex; }
+
     .intro-bar {
-      margin: 10px auto 0;
+      margin: 8px auto 0;
       width: 100%;
       max-width: 480px;
       background: rgba(18, 28, 22, 0.9);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 8px 12px;
+      border-radius: 14px;
+      padding: 7px 12px;
       z-index: 80;
       position: relative;
     }
-    .intro-bar label { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 3px; }
+    .intro-bar label { display: block; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 2px; }
     .intro-bar input {
       width: 100%; background: var(--bg-base); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 10px; color: var(--text-main);
-      font-size: 0.85rem; outline: none;
+      border-radius: 9px; padding: 6px 10px; color: var(--text-main);
+      font-size: 0.82rem; outline: none;
     }
+
+    /* بطاقة الموافقة / الأغاني / التحديات / التوقيت المشترك */
+    .interactive-banner {
+      display: none;
+      margin: 8px auto 0;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(16, 26, 20, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      z-index: 84;
+      position: relative;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.65);
+    }
+    .interactive-banner.active { display: flex; }
+    .banner-info { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; overflow: hidden; }
+    .banner-text { color: var(--accent); line-height: 1.4; }
+    .banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-accept {
+      background: var(--accent); color: var(--accent-text); border: none;
+      padding: 6px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-decline {
+      background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 6px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+
+    /* بطاقة قبول المطابقة قبل فتح الكاميرا/الدردشة */
+    .prematch-card {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 32px);
+      max-width: 390px;
+      background: rgba(14, 22, 17, 0.97);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--accent-border);
+      border-radius: 24px;
+      padding: 22px;
+      z-index: 95;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.88);
+    }
+    .prematch-card.active { display: block; }
+    .prematch-card h3 { font-size: 1.2rem; font-weight: 900; color: var(--accent); margin-bottom: 8px; }
+    .prematch-meta {
+      background: var(--bg-base); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin: 12px 0 18px;
+      font-size: 0.85rem; color: var(--text-main); line-height: 1.7;
+    }
+    .prematch-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .video-stage {
       position: absolute;
@@ -647,13 +670,14 @@
       justify-content: center;
       background: #040705;
     }
-    #remote-video { width: 100%; height: 100%; object-fit: cover; }
+    #remote-video { width: 100%; height: 100%; object-fit: cover; transition: filter 0.3s ease; }
+    #remote-video.blurred { filter: blur(28px) brightness(0.4); }
 
     .pip-camera {
       position: absolute;
-      top: 132px;
-      inset-inline-end: 20px;
-      width: 112px;
+      top: 145px;
+      inset-inline-end: 18px;
+      width: 104px;
       aspect-ratio: 3 / 4;
       border-radius: 16px;
       overflow: hidden;
@@ -664,29 +688,29 @@
     }
     #local-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); transition: filter 0.2s ease; }
 
-    /* قائمة المؤثرات والفلاتر وإضاءة سناب شات (Effects Drawer) */
+    /* القوائم المنبثقة داخل الغرفة (المؤثرات + الأغاني + التحديات والتوقيت) */
     .effects-drawer {
       display: none;
       position: absolute;
-      bottom: 92px;
+      bottom: 94px;
       left: 16px;
       right: 16px;
       max-width: 480px;
       margin: 0 auto;
-      background: rgba(14, 22, 17, 0.96);
+      background: rgba(14, 22, 17, 0.97);
       backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 16px;
-      z-index: 85;
+      z-index: 88;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.85);
-      max-height: 60dvh;
+      gap: 12px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.88);
+      max-height: 62dvh;
       overflow-y: auto;
     }
     .effects-drawer.open { display: flex; }
-    .eff-section-title { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .eff-section-title { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
     .eff-chips-wrap { display: flex; gap: 6px; flex-wrap: wrap; }
     .eff-chip {
       padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border);
@@ -696,14 +720,26 @@
     .eff-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
     .flash-color-dots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .f-color-dot {
-      width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); cursor: pointer;
-    }
+    .f-color-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); cursor: pointer; }
     .f-color-dot.active { border-color: var(--accent); transform: scale(1.15); }
 
     .sliders-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; background: rgba(0,0,0,0.25); padding: 10px; border-radius: 12px; }
     .slider-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.76rem; color: var(--text-muted); }
     .slider-line input[type="range"] { flex: 1; accent-color: var(--accent); }
+
+    .list-stack { display: flex; flex-direction: column; gap: 6px; }
+    .list-item-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 12px; background: var(--bg-base);
+      border: 1px solid var(--border); cursor: pointer; transition: 0.2s; text-align: start;
+    }
+    .list-item-btn:hover { border-color: var(--accent); background: var(--bg-card-hover); }
+    .list-item-btn span { font-size: 0.81rem; font-weight: 700; color: var(--text-main); }
+    .inline-propose-row { display: flex; gap: 6px; margin-top: 4px; }
+    .inline-propose-row input {
+      flex: 1; background: var(--bg-base); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; color: var(--text-main); font-size: 0.8rem; outline: none;
+    }
 
     /* صندوق الرسائل النصية */
     .chat-overlay-box {
@@ -711,13 +747,13 @@
       z-index: 80;
       width: 100%;
       max-width: 540px;
-      margin: auto auto 10px;
+      margin: auto auto 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .messages-scroll {
-      max-height: 24dvh;
+      max-height: 21dvh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -728,12 +764,12 @@
       max-width: 82%;
       padding: 8px 14px;
       border-radius: 16px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       backdrop-filter: blur(10px);
     }
     .msg-pill.me { align-self: flex-start; background: var(--accent); color: var(--accent-text); font-weight: 700; }
     .msg-pill.them { align-self: flex-end; background: rgba(18, 28, 22, 0.9); color: #fff; border: 1px solid var(--border); }
-    .msg-pill.sys { align-self: center; background: rgba(8, 13, 10, 0.82); color: var(--accent); font-size: 0.76rem; }
+    .msg-pill.sys { align-self: center; background: rgba(8, 13, 10, 0.85); color: var(--accent); font-size: 0.76rem; text-align: center; }
 
     .chat-input-bar {
       display: flex;
@@ -762,51 +798,49 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .dock-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: wrap;
     }
     .effects-btn {
       background: rgba(18, 28, 22, 0.92);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 8px 14px;
+      padding: 7px 11px;
       border-radius: 99px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
-    .dock-main-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .effects-btn:hover { border-color: var(--accent); }
+    .dock-main-row { display: flex; align-items: center; gap: 8px; }
     .btn-match-main {
       flex: 1;
       background: var(--accent);
       color: var(--accent-text);
       border: none;
       border-radius: 16px;
-      padding: 15px;
-      font-size: 1rem;
+      padding: 14px;
+      font-size: 0.98rem;
       font-weight: 900;
       cursor: pointer;
     }
     .round-ctrl {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: rgba(18, 28, 22, 0.92);
       color: #fff;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -839,7 +873,7 @@
 
     @media (max-width: 540px) {
       .hero-title { font-size: 2.5rem; }
-      .cta-grid { grid-template-columns: 1fr; }
+      .cta-grid, .filter-grid-2 { grid-template-columns: 1fr; }
       .explore-link { display: none; }
     }
   </style>
@@ -848,6 +882,7 @@
 
 <div class="ambient-glow"></div>
 <div id="ring-light-overlay"></div>
+<audio id="shared-audio-player" loop crossorigin="anonymous"></audio>
 
 <!-- الهيدر العلوي -->
 <header>
@@ -911,11 +946,32 @@
 
     <div class="filter-toggle-row">
       <button class="filter-link" onclick="toggleFilters()">
-        <span>🎛️</span> <span data-i18n="btn_filters">اضبط الفلاتر أولاً ←</span>
+        <span>🎛️</span> <span data-i18n="btn_filters">المطابقة حسب الطلب والفلاتر ←</span>
       </button>
     </div>
 
+    <!-- قسم المطابقة حسب الطلب قبل البدء -->
     <div class="filters-drawer" id="filters-drawer">
+      <div class="filter-grid-2">
+        <div class="filter-field" style="margin-bottom:0;">
+          <label data-i18n="my_gender_lbl">أنا:</label>
+          <div class="seg-row" id="my-gender-seg">
+            <button type="button" class="seg-btn active" data-val="any" onclick="selectSeg('my-gender-seg', this)" data-i18n="g_unspecified">غير محدد</button>
+            <button type="button" class="seg-btn" data-val="male" onclick="selectSeg('my-gender-seg', this)" data-i18n="g_male">ذكر 👨</button>
+            <button type="button" class="seg-btn" data-val="female" onclick="selectSeg('my-gender-seg', this)" data-i18n="g_female">أنثى 👩</button>
+          </div>
+        </div>
+
+        <div class="filter-field" style="margin-bottom:0;">
+          <label data-i18n="target_gender_lbl">أبحث عن:</label>
+          <div class="seg-row" id="target-gender-seg">
+            <button type="button" class="seg-btn active" data-val="any" onclick="selectSeg('target-gender-seg', this)" data-i18n="g_all">الكل</button>
+            <button type="button" class="seg-btn" data-val="male" onclick="selectSeg('target-gender-seg', this)" data-i18n="g_male">ذكر 👨</button>
+            <button type="button" class="seg-btn" data-val="female" onclick="selectSeg('target-gender-seg', this)" data-i18n="g_female">أنثى 👩</button>
+          </div>
+        </div>
+      </div>
+
       <div class="filter-field">
         <label data-i18n="filter_country_lbl">الدولة المفضلة (اختياري)</label>
         <input type="text" id="country-input" class="dark-input" list="countries-list" placeholder="مثال: السعودية، مصر، الأردن..." />
@@ -928,12 +984,18 @@
           <option value="المغرب">
         </datalist>
       </div>
+
       <div class="filter-field" style="margin-bottom:0;">
         <label data-i18n="filter_tags_lbl">الاهتمامات (اكتب الاهتمام واضغط Enter)</label>
         <div class="tags-box" onclick="document.getElementById('tag-input').focus()">
           <div id="tags-list" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
           <input type="text" id="tag-input" placeholder="..." onkeydown="handleTagKey(event)" />
         </div>
+      </div>
+
+      <div class="consent-toggle-row">
+        <span data-i18n="pre_approval_lbl">طلب موافقتي وعرض بيانات الطرف الآخر قبل بدء الاتصال</span>
+        <input type="checkbox" id="require-pre-approval" />
       </div>
     </div>
 
@@ -946,8 +1008,8 @@
 
     <div class="trust-strip">
       <div class="trust-item"><span class="check">🛡️</span> <span data-i18n="trust_ai">مُشرف بالذكاء الاصطناعي</span></div>
-      <div class="trust-item"><span class="check">✓</span> <span data-i18n="trust_anon">مجهول الهوية</span></div>
-      <div class="trust-item"><span class="check">🔦</span> <span data-i18n="trust_flash">إضاءة سناب شات اختيارية</span></div>
+      <div class="trust-item"><span class="check">🎵</span> <span data-i18n="trust_music">أغاني مشتركة</span></div>
+      <div class="trust-item"><span class="check">🎲</span> <span data-i18n="trust_challenges">تحديات وتوقيت مشترك</span></div>
     </div>
 
     <div class="welcome-banner" onclick="launchChat('video')">
@@ -1009,21 +1071,21 @@
     <h2 class="section-heading" data-i18n="how_heading">كيف يعمل</h2>
 
     <div class="step-item">
-      <div class="step-top"><span>⚡</span><span>01</span></div>
-      <h3 data-i18n="step1_t">اضغط على ابدأ</h3>
-      <p data-i18n="step1_d">ضغطة واحدة تؤكد أنك +18 وتقبل الشروط. تُحفظ موافقتك تلقائياً — بدون حساب ولا تسجيل.</p>
+      <div class="step-top"><span>🎛️</span><span>01</span></div>
+      <h3 data-i18n="step1_t">حدّد طلبك قبل البدء</h3>
+      <p data-i18n="step1_d">اختر الجنس والدولة والاهتمامات، وفعّل خيار الموافقة المسبقة لمراجعة بيانات الطرف الآخر قبل فتح الكاميرا.</p>
     </div>
 
     <div class="step-item">
-      <div class="step-top"><span>📹</span><span>02</span></div>
-      <h3 data-i18n="step2_t">اسمح بالوصول إلى كاميرتك</h3>
-      <p data-i18n="step2_d">يمكنك تفعيل إضاءة سناب شات الاختيارية، واختيار فلاتر مخصصة للكاميرا، وتحديد الدولة والاهتمامات قبل أو أثناء المطابقة.</p>
+      <div class="step-top"><span>🎵</span><span>02</span></div>
+      <h3 data-i18n="step2_t">أغاني وتحديات وتوقيت مشترك</h3>
+      <p data-i18n="step2_d">اقترح أغنية للاستماع معاً، أو أطلق تحدياً مع مؤقت عد تنازلي متزامن يعمل بموافقة الطرفين.</p>
     </div>
 
     <div class="step-item">
       <div class="step-top"><span>🛡️</span><span>03</span></div>
       <h3 data-i18n="step3_t">تحدّث، بإشراف ذكي</h3>
-      <p data-i18n="step3_d">تتصل في ثوانٍ عبر اتصال مشفّر مباشر (P2P)، مع إمكانية الإبلاغ بنقرة واحدة والتخطي الفوري.</p>
+      <p data-i18n="step3_d">تتصل في ثوانٍ عبر اتصال مشفّر مباشر (P2P)، مع إضاءة سناب شات الاختيارية والتخطي الفوري.</p>
     </div>
   </section>
 
@@ -1057,9 +1119,9 @@
 
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
-        <span data-i18n="faq2_q">هل أحتاج إلى إنشاء حساب؟</span><span class="plus">+</span>
+        <span data-i18n="faq2_q">كيف تعمل ميزة الأغاني والتحديات والتوقيت؟</span><span class="plus">+</span>
       </button>
-      <div class="faq-a" data-i18n="faq2_a">لا، لا نطلب بريدك الإلكتروني أو رقم هاتفك أو أي تسجيل دخول. اضغط على ابدأ وادخل فوراً.</div>
+      <div class="faq-a" data-i18n="faq2_a">أثناء المحادثة استخدم أزرار (🎵 أغاني) و(🎲 تحديات وتوقيت) لإرسال طلب للطرف الآخر، وبمجرد موافقته يبدأ التشغيل أو المؤقت لديكما معاً.</div>
     </div>
 
     <div class="faq-item">
@@ -1087,10 +1149,17 @@
   </div>
 
   <div class="room-top-bar">
-    <div class="room-status-pill">
-      <span id="conn-indicator" style="color:var(--accent)">●</span>
-      <span id="conn-text" data-i18n="status_ready">جاهز للمطابقة</span>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <div class="room-status-pill">
+        <span id="conn-indicator" style="color:var(--accent)">●</span>
+        <span id="conn-text" data-i18n="status_ready">جاهز للمطابقة</span>
+      </div>
+      <div class="timer-badge" id="shared-timer-badge">
+        <span>⏱️</span>
+        <span id="timer-display">03:00</span>
+      </div>
     </div>
+
     <div style="display:flex; gap:6px;">
       <button class="pill-btn" id="report-btn" style="display:none; color:#fca5a5;" onclick="reportPeer()" data-i18n="btn_report">إبلاغ 🚩</button>
       <button class="pill-btn" onclick="exitRoom()" data-i18n="btn_exit">خروج ✕</button>
@@ -1102,13 +1171,71 @@
     <input type="text" id="intro-msg-input" value="أهلاً! 👋 كيف حالك؟" />
   </div>
 
+  <!-- شريط الطلبات التفاعلية المشتركة (الأغاني / التحديات / التوقيت) -->
+  <div class="interactive-banner" id="interactive-banner">
+    <div class="banner-info">
+      <span id="banner-icon">🎵</span>
+      <span class="banner-text" id="banner-text">...</span>
+    </div>
+    <div class="banner-actions" id="banner-actions"></div>
+  </div>
+
+  <!-- بطاقة تأكيد المطابقة حسب الطلب قبل فتح الجلسة -->
+  <div class="prematch-card" id="prematch-card">
+    <h3 data-i18n="prematch_title">✨ تم العثور على مطابقة!</h3>
+    <div class="prematch-meta" id="prematch-details"></div>
+    <div class="prematch-btns">
+      <button class="btn-primary-mint" style="padding:12px;" onclick="acceptPreMatch()" data-i18n="accept_lbl">قبول وبدء ✓</button>
+      <button class="btn-secondary-dark" style="padding:12px;" onclick="skipPreMatch()" data-i18n="skip_lbl">تخطي ⏭</button>
+    </div>
+  </div>
+
   <div class="pip-camera" id="pip-box">
     <video id="local-video" autoplay playsinline muted></video>
   </div>
 
-  <!-- قائمة المؤثرات والفلاتر وإضاءة سناب شات الاختيارية -->
+  <!-- 1. قائمة اختيار الأغاني للطرفين -->
+  <div class="effects-drawer" id="music-drawer">
+    <div class="eff-section-title">
+      <span data-i18n="music_drawer_title">🎵 اختر أغنية للاستماع معاً (بموافقة الطرفين)</span>
+      <button class="eff-chip" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="list-stack" id="preset-tracks-list"></div>
+    <div class="inline-propose-row">
+      <input type="url" id="custom-audio-url" data-i18n-placeholder="custom_audio_ph" placeholder="أو الصق رابط ملف صوتي مباشر (.mp3)..." />
+      <button class="btn-accept" onclick="proposeCustomTrack()" data-i18n="propose_btn">اقتراح</button>
+    </div>
+    <div class="slider-line" style="margin-top:4px;">
+      <span data-i18n="music_vol">مستوى صوت الموسيقى:</span>
+      <input type="range" min="0" max="100" value="45" oninput="setMusicVolume(this.value)" />
+    </div>
+  </div>
+
+  <!-- 2. قائمة التحديات والتوقيت المشترك للطرفين -->
+  <div class="effects-drawer" id="challenge-drawer">
+    <div class="eff-section-title">
+      <span data-i18n="timer_section_title">⏱️ توقيت الجلسة أو التحدي (بموافقة الطرفين)</span>
+      <button class="eff-chip" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="eff-chips-wrap">
+      <button class="eff-chip" onclick="proposeTimer(60)">1 د / min</button>
+      <button class="eff-chip" onclick="proposeTimer(180)">3 د / min</button>
+      <button class="eff-chip" onclick="proposeTimer(300)">5 د / min</button>
+      <button class="eff-chip" onclick="proposeTimer(600)">10 د / min</button>
+    </div>
+
+    <div class="eff-section-title" style="margin-top:6px;">
+      <span data-i18n="challenge_section_title">🎲 أرسل تحدياً للطرف الآخر</span>
+    </div>
+    <div class="list-stack" id="preset-challenges-list"></div>
+    <div class="inline-propose-row">
+      <input type="text" id="custom-challenge-input" data-i18n-placeholder="custom_challenge_ph" placeholder="اكتب تحدياً مخصصاً..." />
+      <button class="btn-accept" onclick="proposeCustomChallenge()" data-i18n="propose_btn">اقتراح</button>
+    </div>
+  </div>
+
+  <!-- 3. قائمة المؤثرات والفلاتر وإضاءة سناب شات -->
   <div class="effects-drawer" id="effects-drawer">
-    <!-- إضاءة سناب شات -->
     <div>
       <div class="eff-section-title">
         <span data-i18n="snap_flash_title">🔦 إضاءة سناب شات (اختياري)</span>
@@ -1116,12 +1243,12 @@
       </div>
       <div id="ring-controls" style="display:none; margin-top:8px;">
         <div class="flash-color-dots">
-          <button class="f-color-dot active" style="background:#fff6e5" onclick="setFlashColor('#fff6e5', this)" title="أبيض دافئ"></button>
-          <button class="f-color-dot" style="background:#ffffff" onclick="setFlashColor('#ffffff', this)" title="أبيض ناصع"></button>
-          <button class="f-color-dot" style="background:#ffd6e7" onclick="setFlashColor('#ffd6e7', this)" title="وردي ناعم"></button>
-          <button class="f-color-dot" style="background:#fde68a" onclick="setFlashColor('#fde68a', this)" title="ذهبي"></button>
-          <button class="f-color-dot" style="background:#bae6fd" onclick="setFlashColor('#bae6fd', this)" title="سماوي"></button>
-          <input type="color" value="#fff6e5" oninput="setFlashColor(this.value)" style="width:26px; height:26px; border:none; background:none; cursor:pointer;" title="لون مخصص" />
+          <button class="f-color-dot active" style="background:#fff6e5" onclick="setFlashColor('#fff6e5', this)"></button>
+          <button class="f-color-dot" style="background:#ffffff" onclick="setFlashColor('#ffffff', this)"></button>
+          <button class="f-color-dot" style="background:#ffd6e7" onclick="setFlashColor('#ffd6e7', this)"></button>
+          <button class="f-color-dot" style="background:#fde68a" onclick="setFlashColor('#fde68a', this)"></button>
+          <button class="f-color-dot" style="background:#bae6fd" onclick="setFlashColor('#bae6fd', this)"></button>
+          <input type="color" value="#fff6e5" oninput="setFlashColor(this.value)" style="width:26px; height:26px; border:none; background:none; cursor:pointer;" />
         </div>
         <div class="slider-line" style="margin-top:8px;">
           <span data-i18n="flash_bright">سطوع الإضاءة:</span>
@@ -1130,7 +1257,6 @@
       </div>
     </div>
 
-    <!-- الفلاتر الجاهزة والمخصصة -->
     <div>
       <div class="eff-section-title">
         <span data-i18n="cam_filters_title">🎨 فلاتر الكاميرا المخصصة</span>
@@ -1173,9 +1299,15 @@
   <!-- شريط التحكم السفلي -->
   <div class="room-bottom-dock">
     <div class="dock-top-row">
-      <button class="pill-btn" onclick="flipCamera()">🔄 <span data-i18n="btn_flip">قلب الكاميرا</span></button>
-      <button class="effects-btn" onclick="toggleEffects()">
-        <span>⌃</span> <span data-i18n="btn_effects">المؤثرات والفلاش</span> <span>✨</span>
+      <button class="pill-btn" onclick="flipCamera()">🔄 <span data-i18n="btn_flip">قلب</span></button>
+      <button class="effects-btn" onclick="openDrawer('music-drawer')">
+        <span>🎵</span> <span data-i18n="btn_music">أغاني</span>
+      </button>
+      <button class="effects-btn" onclick="openDrawer('challenge-drawer')">
+        <span>🎲</span> <span data-i18n="btn_challenges">تحديات وتوقيت</span>
+      </button>
+      <button class="effects-btn" onclick="openDrawer('effects-drawer')">
+        <span>✨</span> <span data-i18n="btn_effects">المؤثرات</span>
       </button>
     </div>
     <div class="dock-main-row">
@@ -1199,7 +1331,6 @@
 
 <script>
   /* ================= إعدادات الشعار والسيرفر ================= */
-  // لتغيير شعار الموقع: ضع أي إيموجي مثل '🌙' أو '✨' أو ضع رابط صورة شعارك مثل 'https://example.com/logo.png'
   const SITE_LOGO = '🌙';
   const SITE_NAME = '.layali';
   const SERVER_URL = 'https://layali-server.onrender.com';
@@ -1215,6 +1346,21 @@
   }
   applyBranding();
 
+  /* ================= المقاطع الموسيقية والتحديات الجاهزة ================= */
+  const PRESET_TRACKS = [
+    { title_ar: '☕ Lo-Fi هادئ للسهر', title_en: '☕ Chill Night Lo-Fi', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+    { title_ar: '🎹 بيانو رومانسي ناعم', title_en: '🎹 Soft Romantic Piano', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+    { title_ar: '🎧 إيقاع ليلي خفيف', title_en: '🎧 Midnight Groove Vibe', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+    { title_ar: '🔥 طاقة وحماس', title_en: '🔥 Upbeat Energy', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' }
+  ];
+
+  const PRESET_CHALLENGES = [
+    { ar: '🎤 غنِّ مقطعاً من أغنيتك المفضلة لمدة 15 ثانية!', en: '🎤 Sing a verse of your favorite song for 15 seconds!', sec: 30 },
+    { ar: '🤐 تحدي الصمت والضحك: ممنوع الضحك لمدة دقيقة كاملة!', en: '🤐 Try not to laugh for 1 full minute!', sec: 60 },
+    { ar: '⚡ 5 أسئلة سريعة في 60 ثانية بدون تفكير!', en: '⚡ 5 rapid-fire questions in 60 seconds!', sec: 60 },
+    { ar: '🎨 ارسم شيئاً في الهواء وعلى الطرف الآخر تخمينه!', en: '🎨 Draw something in the air and let your partner guess it!', sec: 45 }
+  ];
+
   /* ================= نظام الترجمة التلقائية حسب موقع ولغة الزائر ================= */
   const i18n = {
     ar: {
@@ -1227,12 +1373,15 @@
       hero_title: 'تحدّث مع<br>غرباء، فورا.',
       hero_sub: 'بدون حساب. بدون تعقيدات. محادثات حقيقية فقط.',
       btn_video: 'ابدأ دردشة الفيديو', btn_text: 'دردشة نصية',
-      btn_filters: 'اضبط الفلاتر أولاً ←',
+      btn_filters: 'المطابقة حسب الطلب والفلاتر ←',
+      my_gender_lbl: 'أنا:', target_gender_lbl: 'أبحث عن:',
+      g_unspecified: 'غير محدد', g_all: 'الكل', g_male: 'ذكر 👨', g_female: 'أنثى 👩',
+      pre_approval_lbl: 'طلب موافقتي وعرض بيانات الطرف الآخر قبل بدء الاتصال',
       filter_country_lbl: 'الدولة المفضلة (اختياري)',
       filter_tags_lbl: 'الاهتمامات (اكتب الاهتمام واضغط Enter)',
       terms_prefix: 'بالبدء، تؤكد أنك <strong>+18</strong> وتوافق على',
       terms_link: 'الشروط', terms_and: 'و', privacy_link: 'سياسة الخصوصية', safety_link: 'دليل الأمان',
-      trust_ai: 'مُشرف بالذكاء الاصطناعي', trust_anon: 'مجهول الهوية', trust_flash: 'إضاءة سناب شات اختيارية',
+      trust_ai: 'مُشرف بالذكاء الاصطناعي', trust_music: 'أغاني مشتركة', trust_challenges: 'تحديات وتوقيت مشترك',
       welcome_title: 'أهلاً بعودتك. اجعل المكان مكانك.',
       welcome_sub: 'إعدادات محفوظة • اتصال مباشر مشفّر P2P',
       tab_video: 'فيديو', tab_text: 'نص', preview_badge: 'لمحة عن ليالي',
@@ -1240,22 +1389,37 @@
       f_natural: 'طبيعي', f_warm: 'دافئ', f_soft: 'ناعم / تجميل', f_cinema: 'سينمائي', f_bw: 'أبيض وأسود',
       ice_hint: '⚡ اختر بداية لمحادثتك (اضغط للتغيير)',
       how_heading: 'كيف يعمل',
-      step1_t: 'اضغط على ابدأ', step1_d: 'ضغطة واحدة تؤكد أنك +18 وتقبل الشروط. تُحفظ موافقتك تلقائياً — بدون حساب ولا تسجيل.',
-      step2_t: 'اسمح بالوصول إلى كاميرتك', step2_d: 'يمكنك تفعيل إضاءة سناب شات الاختيارية، واختيار فلاتر مخصصة للكاميرا، وتحديد الدولة والاهتمامات قبل أو أثناء المطابقة.',
-      step3_t: 'تحدّث، بإشراف ذكي', step3_d: 'تتصل في ثوانٍ عبر اتصال مشفّر مباشر (P2P)، مع إمكانية الإبلاغ بنقرة واحدة والتخطي الفوري.',
+      step1_t: 'حدّد طلبك قبل البدء', step1_d: 'اختر الجنس والدولة والاهتمامات، وفعّل خيار الموافقة المسبقة لمراجعة بيانات الطرف الآخر قبل فتح الكاميرا.',
+      step2_t: 'أغاني وتحديات وتوقيت مشترك', step2_d: 'اقترح أغنية للاستماع معاً، أو أطلق تحدياً مع مؤقت عد تنازلي متزامن يعمل بموافقة الطرفين.',
+      step3_t: 'تحدّث، بإشراف ذكي', step3_d: 'تتصل في ثوانٍ عبر اتصال مشفّر مباشر (P2P)، مع إضاءة سناب شات الاختيارية والتخطي الفوري.',
       boost_t: 'عزّز مطابقاتك مع Boost', boost_d: 'احصل على أولوية في قائمة الانتظار ومطابقة أسرع مع أشخاص يشاركونك نفس الاهتمامات والدولة.',
       boost_btn: 'تعزيز ←', boost_price: '15 دقيقة / مجاناً الآن', boost_sub: 'بدون اشتراك. بدون تجديد تلقائي.',
       faq_heading: 'الأسئلة الشائعة',
       faq1_q: 'هل منصة ليالي مجانية؟', faq1_a: 'نعم، دردشة الفيديو والدردشة النصية المباشرة مجانية بالكامل للجميع دون أي اشتراكات إجبارية.',
-      faq2_q: 'هل أحتاج إلى إنشاء حساب؟', faq2_a: 'لا، لا نطلب بريدك الإلكتروني أو رقم هاتفك أو أي تسجيل دخول. اضغط على ابدأ وادخل فوراً.',
-      faq3_q: 'كيف تعمل إضاءة سناب شات والفلاتر المخصصة؟', faq3_a: 'أثناء المكالمة اضغط على زر (المؤثرات والفلاش) لتفعيل إضاءة الشاشة المحيطية باللون والسطوع الذي تفضله، وتطبيق فلاتر مخصصة للكاميرا.',
+      faq2_q: 'كيف تعمل ميزة الأغاني والتحديات والتوقيت؟', faq2_a: 'أثناء المحادثة استخدم أزرار (🎵 أغاني) و(🎲 تحديات وتوقيت) لإرسال طلب للطرف الآخر، وبمجرد موافقته يبدأ التشغيل أو المؤقت لديكما معاً.',
+      faq3_q: 'كيف تعمل إضاءة سناب شات والفلاتر المخصصة؟', faq3_a: 'أثناء المكالمة اضغط على زر (المؤثرات) لتفعيل إضاءة الشاشة المحيطية باللون والسطوع الذي تفضله، وتطبيق فلاتر مخصصة للكاميرا.',
       status_ready: 'جاهز للمطابقة', btn_report: 'إبلاغ 🚩', btn_exit: 'خروج ✕',
       intro_lbl: 'رسالتك الترحيبية التلقائية عند الاتصال:',
+      prematch_title: '✨ تم العثور على مطابقة!',
+      accept_lbl: 'موافق ✓', decline_lbl: 'رفض ✕', skip_lbl: 'تخطي ⏭', stop_lbl: 'إيقاف ⏹',
+      music_drawer_title: '🎵 اختر أغنية للاستماع معاً (بموافقة الطرفين)',
+      custom_audio_ph: 'أو الصق رابط ملف صوتي مباشر (.mp3)...',
+      propose_btn: 'اقتراح', music_vol: 'مستوى صوت الموسيقى:',
+      timer_section_title: '⏱️ توقيت الجلسة أو التحدي (بموافقة الطرفين)',
+      challenge_section_title: '🎲 أرسل تحدياً للطرف الآخر',
+      custom_challenge_ph: 'اكتب تحدياً مخصصاً...',
+      btn_music: 'أغاني', btn_challenges: 'تحديات وتوقيت', btn_flip: 'قلب', btn_effects: 'المؤثرات',
       snap_flash_title: '🔦 إضاءة سناب شات (اختياري)', flash_off: 'متوقفة (اضغط للتشغيل)', flash_on: 'مفعّلة ✨',
       flash_bright: 'سطوع الإضاءة:', cam_filters_title: '🎨 فلاتر الكاميرا المخصصة', reset_btn: 'إعادة ضبط',
       sl_bright: 'السطوع', sl_contrast: 'التباين', sl_saturate: 'تشبع الألوان',
-      btn_send: 'إرسال', btn_flip: 'قلب الكاميرا', btn_effects: 'المؤثرات والفلاش', btn_next: 'التالي / مطابقة جديدة ⏭',
+      btn_send: 'إرسال', btn_next: 'التالي / مطابقة جديدة ⏭',
       default_intro: 'أهلاً! 👋 كيف حالك؟',
+      wait_peer_lbl: '⏳ بانتظار موافقة الطرف الآخر على:',
+      req_from_lbl: '🔔 يقترح الطرف الآخر:',
+      playing_lbl: '🎶 يعمل الآن للطرفين:',
+      challenge_active_lbl: '🔥 التحدي الجاري:',
+      declined_sys: '❌ رفض الطرف الآخر الاقتراح.',
+      time_up_sys: '⏰ انتهى الوقت المحدد للجلسة/التحدي!',
       icebreakers: [
         'ما الأغنية التي تحسّن مزاجك فوراً؟',
         'لو استطعت السفر إلى أي مدينة الليلة، أين ستذهب؟',
@@ -1274,12 +1438,15 @@
       hero_title: 'Talk to<br>strangers, now.',
       hero_sub: 'No account. No hassle. Just real conversations.',
       btn_video: 'Start Video Chat', btn_text: 'Text Chat',
-      btn_filters: 'Set filters first →',
+      btn_filters: 'On-Demand Match & Filters →',
+      my_gender_lbl: 'I am:', target_gender_lbl: 'Looking for:',
+      g_unspecified: 'Unspecified', g_all: 'All', g_male: 'Male 👨', g_female: 'Female 👩',
+      pre_approval_lbl: 'Ask my approval & preview partner info before connecting',
       filter_country_lbl: 'Preferred Country (Optional)',
       filter_tags_lbl: 'Interests (Type and press Enter)',
       terms_prefix: 'By starting, you confirm you are <strong>+18</strong> and agree to our',
       terms_link: 'Terms', terms_and: 'and', privacy_link: 'Privacy Policy', safety_link: 'Safety Guide',
-      trust_ai: 'AI Moderated', trust_anon: 'Anonymous', trust_flash: 'Optional Snapchat Ring Light',
+      trust_ai: 'AI Moderated', trust_music: 'Shared Music', trust_challenges: 'Challenges & Shared Timer',
       welcome_title: 'Welcome back. Make it yours.',
       welcome_sub: 'Saved settings • Encrypted P2P connection',
       tab_video: 'Video', tab_text: 'Text', preview_badge: 'Inside .layali',
@@ -1287,22 +1454,37 @@
       f_natural: 'Natural', f_warm: 'Warm', f_soft: 'Soft Glow', f_cinema: 'Cinema', f_bw: 'B&W',
       ice_hint: '⚡ Pick an icebreaker (Tap to cycle)',
       how_heading: 'How it works',
-      step1_t: 'Tap Start', step1_d: 'One tap confirms you are +18 and accepts terms. No signup required.',
-      step2_t: 'Enable Camera & Effects', step2_d: 'Turn on optional Snapchat-style ring light, customize live camera filters, and filter by country or interests.',
-      step3_t: 'Chat Safely', step3_d: 'Connect in seconds via encrypted P2P with instant skip and one-tap reporting.',
+      step1_t: 'Set Your Match Request', step1_d: 'Choose gender, country, and interests, and optionally preview matches before unlocking video.',
+      step2_t: 'Music, Challenges & Shared Timer', step2_d: 'Propose songs or fun challenges with a synced countdown timer once both agree.',
+      step3_t: 'Chat Safely', step3_d: 'Connect in seconds via encrypted P2P with Snapchat ring light and instant skip.',
       boost_t: 'Supercharge matches with Boost', boost_d: 'Get queue priority and faster matches with people sharing your interests and country.',
       boost_btn: 'Boost →', boost_price: '15 mins / Free right now', boost_sub: 'No subscription. No auto-renewal.',
       faq_heading: 'FAQ',
       faq1_q: 'Is .layali free?', faq1_a: 'Yes, live video and text chat are 100% free with no mandatory subscriptions.',
-      faq2_q: 'Do I need an account?', faq2_a: 'No email, phone number, or signup needed. Just tap start and jump in.',
-      faq3_q: 'How do Snapchat light & custom filters work?', faq3_a: 'During a call, tap (Effects & Flash) to toggle the screen ring light in your favorite color and tune custom camera filters.',
+      faq2_q: 'How do Shared Music, Challenges & Timer work?', faq2_a: 'Use (🎵 Music) and (🎲 Challenges & Timer) in a call to send a request; once accepted, it starts in sync for both.',
+      faq3_q: 'How do Snapchat light & custom filters work?', faq3_a: 'During a call, tap (Effects) to toggle the screen ring light in your favorite color and tune custom camera filters.',
       status_ready: 'Ready to match', btn_report: 'Report 🚩', btn_exit: 'Exit ✕',
       intro_lbl: 'Auto intro message on connect:',
+      prematch_title: '✨ Match Found!',
+      accept_lbl: 'Accept ✓', decline_lbl: 'Decline ✕', skip_lbl: 'Skip ⏭', stop_lbl: 'Stop ⏹',
+      music_drawer_title: '🎵 Pick a song to listen together (Mutual approval)',
+      custom_audio_ph: 'Or paste direct audio URL (.mp3)...',
+      propose_btn: 'Propose', music_vol: 'Music Volume:',
+      timer_section_title: '⏱️ Session / Challenge Timer (Mutual approval)',
+      challenge_section_title: '🎲 Send a challenge to partner',
+      custom_challenge_ph: 'Write a custom challenge...',
+      btn_music: 'Music', btn_challenges: 'Challenges & Timer', btn_flip: 'Flip', btn_effects: 'Effects',
       snap_flash_title: '🔦 Snapchat Ring Light (Optional)', flash_off: 'Off (Tap to turn on)', flash_on: 'Active ✨',
       flash_bright: 'Light Brightness:', cam_filters_title: '🎨 Custom Camera Filters', reset_btn: 'Reset',
       sl_bright: 'Brightness', sl_contrast: 'Contrast', sl_saturate: 'Saturation',
-      btn_send: 'Send', btn_flip: 'Flip Camera', btn_effects: 'Effects & Flash', btn_next: 'Next / New Match ⏭',
+      btn_send: 'Send', btn_next: 'Next / New Match ⏭',
       default_intro: 'Hey! 👋 How are you doing?',
+      wait_peer_lbl: '⏳ Waiting for partner to accept:',
+      req_from_lbl: '🔔 Partner proposes:',
+      playing_lbl: '🎶 Playing together:',
+      challenge_active_lbl: '🔥 Active Challenge:',
+      declined_sys: '❌ Partner declined the proposal.',
+      time_up_sys: '⏰ Shared timer finished!',
       icebreakers: [
         'What song instantly puts you in a good mood?',
         'If you could fly anywhere tonight, where would you go?',
@@ -1321,12 +1503,15 @@
       hero_title: 'Parlez à des<br>inconnus, vite.',
       hero_sub: 'Sans compte. Sans inscription. De vraies discussions.',
       btn_video: 'Démarrer Vidéo', btn_text: 'Chat Texte',
-      btn_filters: 'Régler les filtres →',
+      btn_filters: 'Match sur demande & Filtres →',
+      my_gender_lbl: 'Je suis :', target_gender_lbl: 'Je cherche :',
+      g_unspecified: 'Non précisé', g_all: 'Tous', g_male: 'Homme 👨', g_female: 'Femme 👩',
+      pre_approval_lbl: 'Demander mon accord avant d’ouvrir la connexion',
       filter_country_lbl: 'Pays préféré (Optionnel)',
       filter_tags_lbl: 'Intérêts (Tapez et appuyez sur Entrée)',
       terms_prefix: 'En commençant, vous confirmez avoir <strong>+18 ans</strong> et acceptez nos',
       terms_link: 'Conditions', terms_and: 'et', privacy_link: 'Confidentialité', safety_link: 'Sécurité',
-      trust_ai: 'Modéré par IA', trust_anon: 'Anonyme', trust_flash: 'Flash Snapchat optionnel',
+      trust_ai: 'Modéré par IA', trust_music: 'Musique partagée', trust_challenges: 'Défis & Minuteur',
       welcome_title: 'Bon retour. Faites comme chez vous.',
       welcome_sub: 'Paramètres sauvegardés • Connexion P2P chiffrée',
       tab_video: 'Vidéo', tab_text: 'Texte', preview_badge: 'Aperçu .layali',
@@ -1334,22 +1519,37 @@
       f_natural: 'Naturel', f_warm: 'Chaud', f_soft: 'Doux', f_cinema: 'Cinéma', f_bw: 'N&B',
       ice_hint: '⚡ Choisissez une phrase d’accroche (Appuyez)',
       how_heading: 'Comment ça marche',
-      step1_t: 'Appuyez sur Démarrer', step1_d: 'Un clic confirme votre âge (+18). Aucun compte requis.',
-      step2_t: 'Activez la caméra et les filtres', step2_d: 'Activez l’anneau lumineux façon Snapchat et personnalisez vos filtres caméra en direct.',
-      step3_t: 'Discutez en sécurité', step3_d: 'Connexion P2P instantanée avec signalement en un clic.',
+      step1_t: 'Configurez votre recherche', step1_d: 'Choisissez le genre, le pays et validez le profil avant le direct.',
+      step2_t: 'Musique, Défis & Minuteur', step2_d: 'Proposez une chanson ou un défi chronométré avec accord mutuel.',
+      step3_t: 'Discutez en sécurité', step3_d: 'Connexion P2P instantanée avec flash Snapchat optionnel.',
       boost_t: 'Accélérez vos rencontres avec Boost', boost_d: 'Obtenez la priorité dans la file d’attente.',
       boost_btn: 'Booster →', boost_price: '15 min / Gratuit maintenant', boost_sub: 'Sans abonnement.',
       faq_heading: 'FAQ',
       faq1_q: 'Est-ce gratuit ?', faq1_a: 'Oui, la vidéo et le texte sont 100% gratuits.',
-      faq2_q: 'Faut-il créer un compte ?', faq2_a: 'Non, aucune inscription n’est demandée.',
-      faq3_q: 'Comment fonctionne le flash Snapchat ?', faq3_a: 'Appuyez sur (Effets & Flash) pendant l’appel pour activer l’éclairage d’écran optionnel.',
+      faq2_q: 'Comment fonctionnent la musique et les défis ?', faq2_a: 'Utilisez les boutons (🎵 Musique) et (🎲 Défis & Minuteur) pendant l’appel.',
+      faq3_q: 'Comment fonctionne le flash Snapchat ?', faq3_a: 'Appuyez sur (Effets) pendant l’appel pour activer l’éclairage d’écran optionnel.',
       status_ready: 'Prêt', btn_report: 'Signaler 🚩', btn_exit: 'Quitter ✕',
       intro_lbl: 'Message d’accueil automatique :',
+      prematch_title: '✨ Match trouvé !',
+      accept_lbl: 'Accepter ✓', decline_lbl: 'Refuser ✕', skip_lbl: 'Passer ⏭', stop_lbl: 'Arrêter ⏹',
+      music_drawer_title: '🎵 Choisir une musique ensemble',
+      custom_audio_ph: 'Ou collez un lien audio (.mp3)...',
+      propose_btn: 'Proposer', music_vol: 'Volume musique :',
+      timer_section_title: '⏱️ Minuteur partagé (Accord mutuel)',
+      challenge_section_title: '🎲 Envoyer un défi',
+      custom_challenge_ph: 'Écrire un défi personnalisé...',
+      btn_music: 'Musique', btn_challenges: 'Défis & Chrono', btn_flip: 'Caméra', btn_effects: 'Effets',
       snap_flash_title: '🔦 Flash Snapchat (Optionnel)', flash_off: 'Désactivé (Activer)', flash_on: 'Activé ✨',
       flash_bright: 'Luminosité :', cam_filters_title: '🎨 Filtres caméra personnalisés', reset_btn: 'Réinitialiser',
       sl_bright: 'Luminosité', sl_contrast: 'Contraste', sl_saturate: 'Saturation',
-      btn_send: 'Envoyer', btn_flip: 'Caméra', btn_effects: 'Effets & Flash', btn_next: 'Suivant ⏭',
+      btn_send: 'Envoyer', btn_next: 'Suivant ⏭',
       default_intro: 'Salut ! 👋 Comment ça va ?',
+      wait_peer_lbl: '⏳ En attente de l’accord :',
+      req_from_lbl: '🔔 Proposition :',
+      playing_lbl: '🎶 En lecture ensemble :',
+      challenge_active_lbl: '🔥 Défi en cours :',
+      declined_sys: '❌ Proposition refusée.',
+      time_up_sys: '⏰ Temps écoulé !',
       icebreakers: [
         'Quelle chanson te met de bonne humeur instantanément ?',
         'Si tu pouvais voyager ce soir, où irais-tu ?',
@@ -1368,12 +1568,15 @@
       hero_title: 'Yabancılarla<br>anında konuş.',
       hero_sub: 'Hesap yok. Kayıt yok. Sadece gerçek sohbetler.',
       btn_video: 'Görüntülü Sohbet', btn_text: 'Yazılı Sohbet',
-      btn_filters: 'Filtreleri ayarla →',
+      btn_filters: 'İsteğe Bağlı Eşleşme & Filtreler →',
+      my_gender_lbl: 'Ben:', target_gender_lbl: 'Aradığım:',
+      g_unspecified: 'Belirtilmemiş', g_all: 'Hepsi', g_male: 'Erkek 👨', g_female: 'Kadın 👩',
+      pre_approval_lbl: 'Bağlanmadan önce eşleşmeyi önizle ve onayla',
       filter_country_lbl: 'Tercih Edilen Ülke (İsteğe bağlı)',
       filter_tags_lbl: 'İlgi Alanları (Yazıp Enter’a basın)',
       terms_prefix: 'Başlayarak <strong>+18</strong> olduğunuzu onaylar ve şunları kabul edersiniz:',
       terms_link: 'Şartlar', terms_and: 've', privacy_link: 'Gizlilik Politikası', safety_link: 'Güvenlik',
-      trust_ai: 'Yapay Zeka Denetimli', trust_anon: 'Anonim', trust_flash: 'İsteğe Bağlı Snapchat Işığı',
+      trust_ai: 'Yapay Zeka Denetimli', trust_music: 'Ortak Müzik', trust_challenges: 'Meydan Okuma & Zamanlayıcı',
       welcome_title: 'Tekrar hoş geldin.',
       welcome_sub: 'Kayıtlı ayarlar • Şifreli P2P bağlantı',
       tab_video: 'Video', tab_text: 'Metin', preview_badge: '.layali Önizleme',
@@ -1381,22 +1584,37 @@
       f_natural: 'Doğal', f_warm: 'Sıcak', f_soft: 'Yumuşak', f_cinema: 'Sinema', f_bw: 'Siyah & Beyaz',
       ice_hint: '⚡ Sohbet başlatıcı seç (Değiştirmek için dokun)',
       how_heading: 'Nasıl çalışır',
-      step1_t: 'Başlat’a dokun', step1_d: 'Tek dokunuşla +18 olduğunuzu onaylayın. Kayıt gerekmez.',
-      step2_t: 'Kamera ve Efektler', step2_d: 'İsteğe bağlı Snapchat ekran ışığını açın ve özel kamera filtrelerini ayarlayın.',
-      step3_t: 'Güvenle sohbet et', step3_d: 'Şifreli P2P bağlantısı ile saniyeler içinde bağlanın.',
+      step1_t: 'Eşleşme Tercihini Belirle', step1_d: 'Cinsiyet, ülke seçin ve bağlanmadan önce eşleşmeyi onaylayın.',
+      step2_t: 'Müzik, Meydan Okuma & Süre', step2_d: 'Karşılıklı onayla birlikte şarkı dinleyin veya süreli meydan okuma başlatın.',
+      step3_t: 'Güvenle sohbet et', step3_d: 'Şifreli P2P bağlantısı ve Snapchat ışığı ile anında bağlanın.',
       boost_t: 'Boost ile eşleşmeleri hızlandır', boost_d: 'Sırada öncelik kazanın.',
       boost_btn: 'Boost →', boost_price: '15 dk / Şimdi Ücretsiz', boost_sub: 'Abonelik yok.',
       faq_heading: 'SSS',
       faq1_q: '.layali ücretsiz mi?', faq1_a: 'Evet, görüntülü ve yazılı sohbet tamamen ücretsizdir.',
-      faq2_q: 'Hesap açmam gerekiyor mu?', faq2_a: 'Hayır, e-posta veya telefon gerekmez.',
-      faq3_q: 'Snapchat ışığı nasıl çalışır?', faq3_a: 'Görüşme sırasında (Efektler ve Flaş) düğmesine dokunarak ekran ışığını açabilirsiniz.',
+      faq2_q: 'Müzik ve meydan okuma nasıl çalışır?', faq2_a: 'Görüşme sırasında (🎵 Müzik) ve (🎲 Meydan Okuma) düğmelerini kullanın.',
+      faq3_q: 'Snapchat ışığı nasıl çalışır?', faq3_a: 'Görüşme sırasında (Efektler) düğmesine dokunarak ekran ışığını açabilirsiniz.',
       status_ready: 'Eşleşmeye hazır', btn_report: 'Bildir 🚩', btn_exit: 'Çıkış ✕',
       intro_lbl: 'Otomatik karşılama mesajı:',
+      prematch_title: '✨ Eşleşme Bulundu!',
+      accept_lbl: 'Kabul Et ✓', decline_lbl: 'Reddet ✕', skip_lbl: 'Geç ⏭', stop_lbl: 'Durdur ⏹',
+      music_drawer_title: '🎵 Birlikte dinlemek için şarkı seç',
+      custom_audio_ph: 'Veya ses bağlantısı yapıştır (.mp3)...',
+      propose_btn: 'Öner', music_vol: 'Müzik Sesi:',
+      timer_section_title: '⏱️ Ortak Zamanlayıcı (Karşılıklı onay)',
+      challenge_section_title: '🎲 Meydan okuma gönder',
+      custom_challenge_ph: 'Özel meydan okuma yaz...',
+      btn_music: 'Müzik', btn_challenges: 'Meydan Okuma', btn_flip: 'Çevir', btn_effects: 'Efektler',
       snap_flash_title: '🔦 Snapchat Ekran Işığı (İsteğe bağlı)', flash_off: 'Kapalı (Açmak için dokun)', flash_on: 'Açık ✨',
       flash_bright: 'Işık Parlaklığı:', cam_filters_title: '🎨 Özel Kamera Filtreleri', reset_btn: 'Sıfırla',
       sl_bright: 'Parlaklık', sl_contrast: 'Kontrast', sl_saturate: 'Doygunluk',
-      btn_send: 'Gönder', btn_flip: 'Kamerayı Çevir', btn_effects: 'Efektler & Flaş', btn_next: 'Sonraki ⏭',
+      btn_send: 'Gönder', btn_next: 'Sonraki ⏭',
       default_intro: 'Selam! 👋 Nasılsın?',
+      wait_peer_lbl: '⏳ Onay bekleniyor:',
+      req_from_lbl: '🔔 Partner öneriyor:',
+      playing_lbl: '🎶 Birlikte çalıyor:',
+      challenge_active_lbl: '🔥 Aktif Meydan Okuma:',
+      declined_sys: '❌ Teklif reddedildi.',
+      time_up_sys: '⏰ Süre doldu!',
       icebreakers: [
         'Modunu anında yükselten şarkı hangisi?',
         'Bu gece istediğin yere uçabilsen nereye giderdin?',
@@ -1415,12 +1633,15 @@
       hero_title: 'Habla con<br>extraños, ya.',
       hero_sub: 'Sin cuenta. Sin registro. Solo conversaciones reales.',
       btn_video: 'Iniciar Videochat', btn_text: 'Chat de Texto',
-      btn_filters: 'Configurar filtros →',
+      btn_filters: 'Match a la carta & Filtros →',
+      my_gender_lbl: 'Soy:', target_gender_lbl: 'Busco:',
+      g_unspecified: 'No especificado', g_all: 'Todos', g_male: 'Hombre 👨', g_female: 'Mujer 👩',
+      pre_approval_lbl: 'Pedir mi aprobación y ver perfil antes de conectar',
       filter_country_lbl: 'País preferido (Opcional)',
       filter_tags_lbl: 'Intereses (Escribe y pulsa Enter)',
       terms_prefix: 'Al empezar, confirmas tener <strong>+18 años</strong> y aceptas los',
       terms_link: 'Términos', terms_and: 'y la', privacy_link: 'Privacidad', safety_link: 'Seguridad',
-      trust_ai: 'Moderado por IA', trust_anon: 'Anónimo', trust_flash: 'Luz Snapchat opcional',
+      trust_ai: 'Moderado por IA', trust_music: 'Música compartida', trust_challenges: 'Retos y Temporizador',
       welcome_title: 'Bienvenido de nuevo.',
       welcome_sub: 'Ajustes guardados • Conexión P2P cifrada',
       tab_video: 'Video', tab_text: 'Texto', preview_badge: 'Vista previa',
@@ -1428,22 +1649,37 @@
       f_natural: 'Natural', f_warm: 'Cálido', f_soft: 'Suave', f_cinema: 'Cine', f_bw: 'B&N',
       ice_hint: '⚡ Elige un tema (Toca para cambiar)',
       how_heading: 'Cómo funciona',
-      step1_t: 'Pulsa Iniciar', step1_d: 'Un toque confirma que tienes +18. Sin registro.',
-      step2_t: 'Activa cámara y filtros', step2_d: 'Activa el aro de luz estilo Snapchat opcional y ajusta tus filtros personalizados.',
-      step3_t: 'Chatea seguro', step3_d: 'Conexión P2P en segundos con reporte rápido.',
+      step1_t: 'Configura tu búsqueda', step1_d: 'Elige género, país e intereses y aprueba la conexión antes de iniciar.',
+      step2_t: 'Música, Retos y Temporizador', step2_d: 'Propón canciones o retos con cuenta regresiva sincronizada para ambos.',
+      step3_t: 'Chatea seguro', step3_d: 'Conexión P2P en segundos con luz Snapchat opcional.',
       boost_t: 'Acelera tus conexiones con Boost', boost_d: 'Obtén prioridad en la fila.',
       boost_btn: 'Boost →', boost_price: '15 min / Gratis ahora', boost_sub: 'Sin suscripción.',
       faq_heading: 'Preguntas frecuentes',
       faq1_q: '¿Es gratis?', faq1_a: 'Sí, el chat de video y texto es 100% gratis.',
-      faq2_q: '¿Necesito cuenta?', faq2_a: 'No se requiere correo ni registro.',
-      faq3_q: '¿Cómo funciona la luz Snapchat?', faq3_a: 'Pulsa (Efectos y Flash) durante la llamada para activar la luz de pantalla opcional.',
+      faq2_q: '¿Cómo funcionan música y retos?', faq2_a: 'Usa los botones (🎵 Música) y (🎲 Retos y Tiempo) en la llamada.',
+      faq3_q: '¿Cómo funciona la luz Snapchat?', faq3_a: 'Pulsa (Efectos) durante la llamada para activar la luz de pantalla opcional.',
       status_ready: 'Listo', btn_report: 'Reportar 🚩', btn_exit: 'Salir ✕',
       intro_lbl: 'Mensaje de bienvenida automático:',
+      prematch_title: '✨ ¡Coincidencia encontrada!',
+      accept_lbl: 'Aceptar ✓', decline_lbl: 'Rechazar ✕', skip_lbl: 'Saltar ⏭', stop_lbl: 'Detener ⏹',
+      music_drawer_title: '🎵 Elige una canción para escuchar juntos',
+      custom_audio_ph: 'O pega enlace de audio (.mp3)...',
+      propose_btn: 'Proponer', music_vol: 'Volumen de música:',
+      timer_section_title: '⏱️ Temporizador compartido (Aprobación mutua)',
+      challenge_section_title: '🎲 Enviar un reto',
+      custom_challenge_ph: 'Escribe un reto personalizado...',
+      btn_music: 'Música', btn_challenges: 'Retos y Tiempo', btn_flip: 'Girar', btn_effects: 'Efectos',
       snap_flash_title: '🔦 Luz Snapchat (Opcional)', flash_off: 'Apagada (Toca para activar)', flash_on: 'Activa ✨',
       flash_bright: 'Brillo de luz:', cam_filters_title: '🎨 Filtros personalizados', reset_btn: 'Restablecer',
       sl_bright: 'Brillo', sl_contrast: 'Contraste', sl_saturate: 'Saturación',
-      btn_send: 'Enviar', btn_flip: 'Girar cámara', btn_effects: 'Efectos y Flash', btn_next: 'Siguiente ⏭',
+      btn_send: 'Enviar', btn_next: 'Siguiente ⏭',
       default_intro: '¡Hola! 👋 ¿Cómo estás?',
+      wait_peer_lbl: '⏳ Esperando aprobación:',
+      req_from_lbl: '🔔 Propuesta:',
+      playing_lbl: '🎶 Sonando juntos:',
+      challenge_active_lbl: '🔥 Reto activo:',
+      declined_sys: '❌ Propuesta rechazada.',
+      time_up_sys: '⏰ ¡Tiempo terminado!',
       icebreakers: [
         '¿Qué canción te mejora el ánimo al instante?',
         'Si pudieras viajar a cualquier ciudad esta noche, ¿a dónde irías?',
@@ -1469,6 +1705,28 @@
     return 'en';
   }
 
+  function renderDynamicLists() {
+    document.getElementById('preset-tracks-list').innerHTML = PRESET_TRACKS.map(track => {
+      const label = currentLang === 'ar' ? track.title_ar : track.title_en;
+      return `
+        <button type="button" class="list-item-btn" onclick="proposeTrack('${label.replace(/'/g, "\\'")}', '${track.url}')">
+          <span>${label}</span>
+          <span style="color:var(--accent); font-size:0.78rem;">${i18n[currentLang].propose_btn} ➔</span>
+        </button>
+      `;
+    }).join('');
+
+    document.getElementById('preset-challenges-list').innerHTML = PRESET_CHALLENGES.map(ch => {
+      const label = currentLang === 'ar' ? ch.ar : ch.en;
+      return `
+        <button type="button" class="list-item-btn" onclick="proposeChallenge('${label.replace(/'/g, "\\'")}', ${ch.sec})">
+          <span>${label}</span>
+          <span style="color:var(--accent); font-size:0.78rem;">${ch.sec}s ➔</span>
+        </button>
+      `;
+    }).join('');
+  }
+
   function setLanguage(lang) {
     if (!i18n[lang]) lang = 'en';
     currentLang = lang;
@@ -1485,6 +1743,11 @@
       if (dict[key]) el.innerHTML = dict[key];
     });
 
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) el.placeholder = dict[key];
+    });
+
     document.querySelectorAll('.lang-opt').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
@@ -1494,6 +1757,7 @@
     document.getElementById('icebreaker-idx').innerText = `01 / 0${dict.icebreakers.length}`;
     document.getElementById('icebreaker-text').innerText = dict.icebreakers[0];
     document.getElementById('lang-menu').classList.remove('open');
+    renderDynamicLists();
   }
 
   function nextIcebreaker() {
@@ -1504,11 +1768,13 @@
     document.getElementById('intro-msg-input').value = list[iceIdx];
   }
 
-  /* ================= الاتصال والمنطق الرئيسي ================= */
+  /* ================= الاتصال والمطابقة حسب الطلب ================= */
   const socket = io(SERVER_URL);
 
   let chatMode = 'video';
   let interests = [];
+  let myGender = 'any';
+  let targetGender = 'any';
   let facingMode = 'user';
   let flashActive = false;
   let micOn = true;
@@ -1517,6 +1783,7 @@
   let pc = null;
   let dc = null;
   let peerId = null;
+  let pendingMatchPayload = null;
 
   const rtcConfig = {
     iceServers: [
@@ -1524,6 +1791,13 @@
       { urls: 'stun:stun1.l.google.com:19302' }
     ]
   };
+
+  function selectSeg(groupId, btn) {
+    document.querySelectorAll(`#${groupId} .seg-btn`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (groupId === 'my-gender-seg') myGender = btn.getAttribute('data-val');
+    if (groupId === 'target-gender-seg') targetGender = btn.getAttribute('data-val');
+  }
 
   function toggleMenu(id) {
     ['lang-menu', 'theme-menu'].forEach(m => {
@@ -1646,10 +1920,57 @@
     document.getElementById('conn-text').innerText = currentLang === 'ar' ? 'جاري البحث...' : 'Matching...';
     document.getElementById('report-btn').style.display = 'none';
     document.getElementById('messages-list').innerHTML = `<div class="msg-pill sys">🔍 ...</div>`;
-    socket.emit('join-queue', { mode: chatMode, country, interests });
+    socket.emit('join-queue', {
+      mode: chatMode,
+      country,
+      interests,
+      gender: myGender,
+      targetGender
+    });
   }
 
   socket.on('matched', async ({ peerId: remoteId, partner }) => {
+    // التحقق من تفضيل الجنس المطلوب من طرف المستخدم
+    if (targetGender !== 'any' && partner.gender && partner.gender !== 'any' && partner.gender !== targetGender) {
+      startMatching();
+      return;
+    }
+
+    const requireApproval = document.getElementById('require-pre-approval').checked;
+    if (requireApproval) {
+      pendingMatchPayload = { remoteId, partner };
+      document.getElementById('remote-video').classList.add('blurred');
+      const gLabel = partner.gender === 'male' ? i18n[currentLang].g_male : (partner.gender === 'female' ? i18n[currentLang].g_female : i18n[currentLang].g_unspecified);
+      const cLabel = partner.country || '🌍';
+      const iLabel = partner.interests?.length ? partner.interests.join(' • ') : '—';
+      document.getElementById('prematch-details').innerHTML = `
+        <div><strong>${cLabel}</strong> • ${gLabel}</div>
+        <div style="color:var(--text-muted); font-size:0.8rem; margin-top:4px;">${iLabel}</div>
+      `;
+      document.getElementById('prematch-card').classList.add('active');
+      return;
+    }
+
+    await proceedToMatch(remoteId, partner);
+  });
+
+  async function acceptPreMatch() {
+    if (!pendingMatchPayload) return;
+    const { remoteId, partner } = pendingMatchPayload;
+    pendingMatchPayload = null;
+    document.getElementById('prematch-card').classList.remove('active');
+    document.getElementById('remote-video').classList.remove('blurred');
+    await proceedToMatch(remoteId, partner);
+  }
+
+  function skipPreMatch() {
+    pendingMatchPayload = null;
+    document.getElementById('prematch-card').classList.remove('active');
+    document.getElementById('remote-video').classList.remove('blurred');
+    startMatching();
+  }
+
+  async function proceedToMatch(remoteId, partner) {
     peerId = remoteId;
     document.getElementById('conn-text').innerText = (currentLang === 'ar' ? 'متصل الآن' : 'Connected') + (partner.country ? ` • ${partner.country}` : '');
     document.getElementById('report-btn').style.display = 'inline-flex';
@@ -1658,7 +1979,7 @@
 
     const isInitiator = socket.id > peerId;
     await setupPeer(isInitiator);
-  });
+  }
 
   async function setupPeer(isInitiator) {
     pc = new RTCPeerConnection(rtcConfig);
@@ -1682,21 +2003,226 @@
     }
   }
 
+  /* ================= بروتوكول التفاعل المشترك (أغاني + تحديات + توقيت) ================= */
+  const audioPlayer = document.getElementById('shared-audio-player');
+  audioPlayer.volume = 0.45;
+  let pendingProposal = null;
+  let timerInterval = null;
+  let remainingSeconds = 0;
+
+  function sendProtocol(payload) {
+    if (dc && dc.readyState === 'open') {
+      dc.send(JSON.stringify(payload));
+    }
+  }
+
   function bindDC(channel) {
     channel.onopen = () => {
       document.getElementById('chat-input').disabled = false;
       document.getElementById('send-btn').disabled = false;
       const intro = document.getElementById('intro-msg-input').value.trim();
       if (intro) {
-        channel.send(intro);
+        sendProtocol({ type: 'chat', text: intro });
         appendMsg(intro, 'me');
       }
     };
-    channel.onmessage = e => appendMsg(e.data, 'them');
+    channel.onmessage = e => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg.type === 'chat') {
+          appendMsg(msg.text, 'them');
+        } else if (msg.type === 'propose') {
+          handleIncomingProposal(msg);
+        } else if (msg.type === 'accept') {
+          executeApprovedProposal(msg);
+        } else if (msg.type === 'decline') {
+          pendingProposal = null;
+          hideBanner();
+          appendMsg(i18n[currentLang].declined_sys, 'sys');
+        } else if (msg.type === 'stop_media') {
+          stopSharedMusic(false);
+          stopSharedTimer(false);
+        }
+      } catch (err) {
+        appendMsg(e.data, 'them');
+      }
+    };
     channel.onclose = () => {
       document.getElementById('chat-input').disabled = true;
       document.getElementById('send-btn').disabled = true;
+      stopSharedMusic(false);
+      stopSharedTimer(false);
     };
+  }
+
+  function openDrawer(id) {
+    ['music-drawer', 'challenge-drawer', 'effects-drawer'].forEach(d => {
+      if (d !== id) document.getElementById(d).classList.remove('open');
+    });
+    document.getElementById(id).classList.toggle('open');
+  }
+  function closeAllDrawers() {
+    ['music-drawer', 'challenge-drawer', 'effects-drawer'].forEach(d => {
+      document.getElementById(d).classList.remove('open');
+    });
+  }
+
+  /* --- الأغاني --- */
+  function proposeCustomTrack() {
+    const inp = document.getElementById('custom-audio-url');
+    const url = inp.value.trim();
+    if (!url) return;
+    const title = url.split('/').pop().split('?')[0] || 'Custom Track';
+    inp.value = '';
+    proposeTrack(title, url);
+  }
+  function proposeTrack(title, url) {
+    closeAllDrawers();
+    sendProposal({ kind: 'music', title, url });
+  }
+
+  /* --- التحديات والتوقيت --- */
+  function proposeCustomChallenge() {
+    const inp = document.getElementById('custom-challenge-input');
+    const title = inp.value.trim();
+    if (!title) return;
+    inp.value = '';
+    proposeChallenge(title, 60);
+  }
+  function proposeChallenge(title, sec) {
+    closeAllDrawers();
+    sendProposal({ kind: 'challenge', title, sec });
+  }
+  function proposeTimer(sec) {
+    closeAllDrawers();
+    const mins = Math.round(sec / 60);
+    const title = currentLang === 'ar' ? `مؤقت مشترك (${mins} دقائق)` : `Shared Timer (${mins} min)`;
+    sendProposal({ kind: 'timer', title, sec });
+  }
+
+  function sendProposal(proposal) {
+    if (!dc || dc.readyState !== 'open') {
+      // تشغيل محلي مباشر إذا لم يكن هناك شريك متصل بعد
+      executeApprovedProposal(proposal);
+      return;
+    }
+    pendingProposal = proposal;
+    sendProtocol({ type: 'propose', ...proposal });
+
+    const icon = proposal.kind === 'music' ? '🎵' : (proposal.kind === 'challenge' ? '🎲' : '⏱️');
+    showBanner(icon, `${i18n[currentLang].wait_peer_lbl} ${proposal.title}`, `
+      <button class="btn-decline" onclick="cancelProposal()">✕</button>
+    `);
+  }
+
+  function cancelProposal() {
+    pendingProposal = null;
+    hideBanner();
+    sendProtocol({ type: 'stop_media' });
+  }
+
+  function handleIncomingProposal(msg) {
+    pendingProposal = msg;
+    const icon = msg.kind === 'music' ? '🎵' : (msg.kind === 'challenge' ? '🎲' : '⏱️');
+    showBanner(icon, `${i18n[currentLang].req_from_lbl} ${msg.title}`, `
+      <button class="btn-accept" onclick="acceptProposal()">${i18n[currentLang].accept_lbl}</button>
+      <button class="btn-decline" onclick="declineProposal()">${i18n[currentLang].decline_lbl}</button>
+    `);
+  }
+
+  function acceptProposal() {
+    if (!pendingProposal) return;
+    const data = { ...pendingProposal };
+    sendProtocol({ type: 'accept', ...data });
+    executeApprovedProposal(data);
+  }
+
+  function declineProposal() {
+    pendingProposal = null;
+    hideBanner();
+    sendProtocol({ type: 'decline' });
+  }
+
+  function executeApprovedProposal(data) {
+    pendingProposal = null;
+    if (data.kind === 'music') {
+      audioPlayer.src = data.url;
+      audioPlayer.currentTime = 0;
+      audioPlayer.play().catch(() => {});
+      showBanner('🎶', `${i18n[currentLang].playing_lbl} ${data.title}`, `
+        <button class="btn-decline" onclick="stopSharedMusic(true)">${i18n[currentLang].stop_lbl}</button>
+      `);
+    } else if (data.kind === 'challenge') {
+      appendMsg(`${i18n[currentLang].challenge_active_lbl} ${data.title}`, 'sys');
+      if (data.sec) startSharedTimer(data.sec);
+      showBanner('🔥', `${i18n[currentLang].challenge_active_lbl} ${data.title}`, `
+        <button class="btn-decline" onclick="stopSharedTimer(true)">${i18n[currentLang].stop_lbl}</button>
+      `);
+    } else if (data.kind === 'timer') {
+      hideBanner();
+      startSharedTimer(data.sec);
+      appendMsg(`⏱️ ${data.title}`, 'sys');
+    }
+  }
+
+  function startSharedTimer(seconds) {
+    stopSharedTimer(false);
+    remainingSeconds = seconds;
+    const badge = document.getElementById('shared-timer-badge');
+    badge.classList.add('active');
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        stopSharedTimer(false);
+        hideBanner();
+        appendMsg(i18n[currentLang].time_up_sys, 'sys');
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+    const s = String(remainingSeconds % 60).padStart(2, '0');
+    document.getElementById('timer-display').innerText = `${m}:${s}`;
+  }
+
+  function stopSharedTimer(notifyPeer) {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    document.getElementById('shared-timer-badge').classList.remove('active');
+    if (notifyPeer) {
+      hideBanner();
+      sendProtocol({ type: 'stop_media' });
+    }
+  }
+
+  function stopSharedMusic(notifyPeer) {
+    audioPlayer.pause();
+    audioPlayer.src = '';
+    pendingProposal = null;
+    hideBanner();
+    if (notifyPeer) {
+      sendProtocol({ type: 'stop_media' });
+    }
+  }
+
+  function setMusicVolume(val) {
+    audioPlayer.volume = val / 100;
+  }
+
+  function showBanner(icon, text, actionsHtml) {
+    document.getElementById('banner-icon').innerText = icon;
+    document.getElementById('banner-text').innerText = text;
+    document.getElementById('banner-actions').innerHTML = actionsHtml;
+    document.getElementById('interactive-banner').classList.add('active');
+  }
+  function hideBanner() {
+    document.getElementById('interactive-banner').classList.remove('active');
   }
 
   socket.on('signal', async ({ from, data }) => {
@@ -1725,7 +2251,7 @@
     const inp = document.getElementById('chat-input');
     const txt = inp.value.trim();
     if (!txt || !dc || dc.readyState !== 'open') return;
-    dc.send(txt);
+    sendProtocol({ type: 'chat', text: txt });
     appendMsg(txt, 'me');
     inp.value = '';
   }
@@ -1741,6 +2267,11 @@
 
   function cleanupRTC() {
     peerId = null;
+    pendingMatchPayload = null;
+    document.getElementById('prematch-card').classList.remove('active');
+    document.getElementById('remote-video').classList.remove('blurred');
+    stopSharedMusic(false);
+    stopSharedTimer(false);
     if (dc) { dc.close(); dc = null; }
     if (pc) { pc.close(); pc = null; }
     document.getElementById('remote-video').srcObject = null;
@@ -1752,6 +2283,7 @@
     socket.emit('leave-queue');
     cleanupRTC();
     disableFlash();
+    closeAllDrawers();
     if (localStream) {
       localStream.getTracks().forEach(t => t.stop());
       localStream = null;
@@ -1770,10 +2302,6 @@
 
   /* ================= إضاءة سناب شات الاختيارية والفلاتر المخصصة ================= */
   let currentSepia = 0;
-
-  function toggleEffects() {
-    document.getElementById('effects-drawer').classList.toggle('open');
-  }
 
   function applyPresetFilter(b, c, s, sep, btn) {
     document.querySelectorAll('.filter-preset').forEach(el => el.classList.remove('active'));
